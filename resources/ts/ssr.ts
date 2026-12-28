@@ -17,7 +17,7 @@ import axios, { AxiosError } from 'axios'
 //import 'bootstrap-notify'
 // import $ from 'jquery'
 import Cookie from 'js-cookie'
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers'
+import { resolvePage } from './resolvePage'
 import parsePhoneNumberFromString, { isValidPhoneNumber } from 'libphonenumber-js'
 import { defineRule } from 'vee-validate'
 import { capitalize, createSSRApp, h } from 'vue'
@@ -41,7 +41,6 @@ import { QuillDeltaToHtmlConverter } from 'quill-delta-to-html'
 // Expose jQuery globally for legacy plugins
 
 //window.jQuery = window.$ = $
-const pages = import.meta.env.PROD ? import.meta.glob('../pages/**/*.vue') : import.meta.glob('../pages/**/*.vue', { eager: true })
 
 createServer((_page) =>
 	createInertiaApp({
@@ -73,7 +72,7 @@ createServer((_page) =>
 		//@ts-ignore
 		render: renderToString,
 		//@ts-ignore
-		resolve: (name) => resolvePageComponent(`../pages/${name}`, pages),
+        resolve: resolvePage,
 		//@ts-ignore
 		setup({ el, App, props, plugin }) {
 			const app = createSSRApp({ render: () => h(App, props) })

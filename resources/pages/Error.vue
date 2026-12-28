@@ -25,8 +25,8 @@
                     </div>
                     <div class="content content-full text-muted fs-sm fw-medium">
                         <!-- Error Footer -->
-                        <Link class="link-fx" :href="route('dashboard.page')">
-                        Go Back to Dashboard
+                        <Link class="link-fx" :href="route('login')">
+                        Return to AgroSphere
                         </Link>
                         <!-- END Error Footer -->
                     </div>

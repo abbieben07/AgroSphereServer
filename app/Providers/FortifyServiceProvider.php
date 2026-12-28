@@ -2,43 +2,33 @@
 
 namespace App\Providers;
 
-use App\Http\Responses\LoginResponse;
+use App\Models\User;
+use App\Services\AuthService;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Str;
-use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        $this->app->instance(LoginResponseContract::class, LoginResponse::class);
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Fortify::createUsersUsing(CreateNewUser::class);
-        // Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
-        // Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
-        // Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
+        Fortify::authenticateUsing(fn (Request $request) => app(AuthService::class)->login(
+            $request->input(Fortify::username()), $request->input("password")
+        ));
 
-        RateLimiter::for("login", function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())) . "|" . $request->ip());
+        ResetPassword::createUrlUsing(fn (User $user, string $token) => route("auth.page.password.reset", [
+            "email" => $user->getEmailForPasswordReset(),
+            "token" => $token,
+        ]));
 
-            return Limit::perMinute(5)->by($throttleKey);
-        });
+        RateLimiter::for("login", fn (Request $request) => [
+            Limit::perMinute(5)->by($request->string(Fortify::username())->lower() . "|" . $request->ip()),
+            Limit::perMinute(30)->by($request->ip()),
+        ]);
 
-        RateLimiter::for("two-factor", function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get("login.id"));
-        });
+        RateLimiter::for("two-factor", fn (Request $request) => Limit::perMinute(5)->by($request->session()->get("login.id")));
     }
 }

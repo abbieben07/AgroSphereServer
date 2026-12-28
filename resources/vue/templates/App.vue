@@ -25,10 +25,6 @@
             <Alert class="alert-danger">
                 {{ flash.message }}
             </Alert>
-            <Alert v-show="setup" class="alert-warning">
-                Please complete your Organization setup before using the platform.
-                <Link :href="setup_link">Complete setup</Link>
-            </Alert>
             <slot name="banner" />
             <slot name="top" />
             <Alert ref="alert" class="alert-dismissible fade" :class="`alert-${flash.type}`" :action="flash.action" :label="flash.label">
@@ -44,12 +40,10 @@
 </template>
 
 <script lang="ts">
-import User, { Role } from '@/models/User'
 import Theme from '@/theme/js/main/app'
 import Alert from '@/vue/components/Alert.vue'
 import Breadcrumbs from '@/vue/components/Breadcrumbs.vue'
 import Col from '@/vue/components/Col.vue'
-import Link from '@/vue/components/Link.vue'
 import Row from '@/vue/components/Row.vue'
 import Footer from '@/vue/layouts/App/Footer.vue'
 import Header from '@/vue/layouts/App/Header.vue'
@@ -67,7 +61,6 @@ import { Component, Prop, Ref, Setup, Vue, toNative } from 'vue-facing-decorator
         Head,
         Breadcrumbs,
         Alert,
-        Link,
         Security,
         Row,
         Col
@@ -92,40 +85,6 @@ class App extends Vue {
 
     get flash() {
         return this.page.props.flash
-    }
-
-    get user() {
-        return this.page.props.auth?.user as User
-    }
-
-    get setup() {
-        switch (this.user?.role) {
-            case Role.USER:
-                return !this.user.company?.configured_at
-            case Role.AUDITOR:
-                return !this.user.auditor?.configured_at
-            case Role.BROKER:
-                return !this.user.broker?.configured_at
-            case Role.DEVELOPER:
-                return !this.user.developer?.configured_at
-            default:
-                return false
-        }
-    }
-
-    get setup_link() {
-        switch (this.user.role) {
-            case Role.USER:
-                return this.route('auth.page.setup.company')
-            case Role.AUDITOR:
-                return this.route('auth.page.setup.auditor')
-            case Role.BROKER:
-                return this.route('auth.page.setup.broker')
-            case Role.DEVELOPER:
-                return this.route('auth.page.setup.developer')
-            default:
-                return '#'
-        }
     }
 
     idleRefreshTimeout = 1000 * 60 * 15

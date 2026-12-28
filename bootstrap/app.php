@@ -23,16 +23,18 @@ if (($_SERVER['APP_ENV'] ?? null) !== 'testing') {
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
-        commands: __DIR__.'/../routes/console.php',
-        api: __DIR__.'/../routes/api.php',
+        web: __DIR__ . '/../routes/web.php',
+        commands: __DIR__ . '/../routes/console.php',
+        api: __DIR__ . '/../routes/api.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->redirectUsersTo("/profile");
         $middleware->trimStrings(except: ['summary.ops.*.insert']);
 
         $middleware->web(append: [
             HandleCors::class,
+            EnsureSuspension::class,
             HandleInertiaRequests::class,
         ])
             ->trustProxies(at: '*', headers: Symfony\Component\HttpFoundation\Request::HEADER_X_FORWARDED_FOR |
@@ -43,24 +45,24 @@ return Application::configure(basePath: dirname(__DIR__))
             )
             ->preventRequestForgery([
                 '/webhook/*',
-                '/password/reset/*',
                 '/password/setup/*',
                 '/sanctum/csrf-cookie',
                 '/api/*',
             ])
             ->alias([
-                'verified' => EnsureEmailIsVerified::class,
-                'setup' => EnsureTeamHasSetup::class,
-                'activated' => EnsureTeamHasActivated::class,
-                'suspension' => EnsureSuspension::class,
-                'subscribed' => EnsureTeamHasSubscribed::class,
+                'verified'       => EnsureEmailIsVerified::class,
+                'setup'          => EnsureTeamHasSetup::class,
+                'activated'      => EnsureTeamHasActivated::class,
+                'suspension'     => EnsureSuspension::class,
+                'subscribed'     => EnsureTeamHasSubscribed::class,
                 'password.setup' => EnsurePasswordSetup::class,
-                'recaptcha' => EnsureRecaptcha::class,
-                'security' => EnsureSecurity::class,
+                'recaptcha'      => EnsureRecaptcha::class,
+                'security'       => EnsureSecurity::class,
             ]);
 
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->dontFlash(["code", "gid", "address", "organization", "password", "password_confirmation", "current_password"]);
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
             if (! app()->environment(['local'])) {
                 if (in_array($response->getStatusCode(), [500, 404, 403]) && ! $request->expectsJson() && ! $response->isRedirection()) {

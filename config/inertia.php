@@ -13,21 +13,10 @@ return [
     | client-side Inertia configuration during v3 migration.
     |
     */
-    "ensure_pages_exist"                  => true,
-
-    "page_paths"                          => [
-        resource_path("pages"),
-    ],
-
-    "page_extensions"                     => [
-
-        "js",
-        "jsx",
-        "svelte",
-        "ts",
-        "tsx",
-        "vue",
-
+    "pages" => [
+        "ensure_pages_exist" => true,
+        "paths"              => [resource_path("pages")],
+        "extensions"         => ["vue"],
     ],
 
     "use_script_element_for_initial_page" => env("INERTIA_USE_SCRIPT_ELEMENT_FOR_INITIAL_PAGE", true),
@@ -69,19 +58,6 @@ return [
 
     "testing"                             => [
         "ensure_pages_exist" => true,
-        "page_paths"         => [
-            resource_path("pages"),
-        ],
-
-        "page_extensions"    => [
-            "js",
-            // "jsx",
-            // "svelte",
-            "ts",
-            // "tsx",
-            "vue",
-        ],
-
     ],
 
     "history"                             => [

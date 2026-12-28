@@ -56,11 +56,10 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      */
     protected function hideSensitiveRequestDetails()
     {
-        if (config("telescope.enabled")) {
-            return;
-        }
-
-        Telescope::hideRequestParameters(["_token"]);
+        Telescope::hideRequestParameters([
+            "_token", "token", "code", "password", "password_confirmation", "current_password",
+            "gid", "gid_type", "address", "organization", "phone", "email",
+        ]);
 
         Telescope::hideRequestHeaders(["cookie", "x-csrf-token", "x-xsrf-token"]);
     }

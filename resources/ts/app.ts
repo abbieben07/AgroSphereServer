@@ -1,3 +1,4 @@
+import { resolvePage } from './resolvePage'
 import $ from 'jquery'
 import 'jquery-migrate'
 
@@ -27,7 +28,7 @@ import { ZiggyVue } from 'ziggy-js'
 import Gate from './gate'
 import { error, Renderer } from './utils'
 
-configureEcho({
+if (import.meta.env.VITE_REVERB_APP_KEY) configureEcho({
     broadcaster: 'reverb',
     // key: import.meta.env.VITE_REVERB_APP_KEY,
     // wsHost: import.meta.env.VITE_REVERB_HOST,
@@ -59,12 +60,8 @@ createInertiaApp({
             }
         },
     },
-    title: (title) => `${title} | ${import.meta.env.VITE_APP_NAME}`,
-    pages: {
-        path: '../pages',
-        extension: '.vue',
-        lazy: import.meta.env.DEV,
-    },
+    title: (title) => `${title} | ${import.meta.env.VITE_APP_NAME || 'AgroSphere'}`,
+    resolve: resolvePage,
     withApp(app) {
         const user = useInitialPage().props?.auth?.user as User | null
         const ziggyConfig = {

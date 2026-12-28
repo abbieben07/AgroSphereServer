@@ -16,7 +16,7 @@
                                     <div class="col-md-6 py-3 text-center">
                                         <div class="push">
                                             <Link href="https://lghgr.com" :external="true">
-                                            <img src="@/images/logo/white.png" class="object-fit-cover h-auto" style="width: 200px;" />
+                                            <strong>AgroSphere</strong>
                                             </Link>
                                             <p class="text-white-75 mt-3">Stay tuned! We are working on it and it is coming soon!</p>
                                         </div>
@@ -156,6 +156,6 @@ export default toNative(Maintenance)
 </script>
 <style lang="scss">
 .bg-image {
-    background-image: url('@/images/backdrop.jpg');
+    background-color: #153f33;
 }
 </style>

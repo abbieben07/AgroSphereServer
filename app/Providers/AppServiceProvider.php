@@ -21,9 +21,7 @@ use Knuckles\Scribe\Commands\GenerateDocumentation;
 use Knuckles\Scribe\Scribe;
 use Laravel\Doctor\Facades\Doctor;
 use Laravel\Dusk\DuskServiceProvider;
-use Laravel\Pulse\Entry;
 use Laravel\Pulse\Facades\Pulse;
-use Laravel\Pulse\Value;
 use Spatie\LaravelPdf\Enums\Format;
 use Spatie\LaravelPdf\Facades\Pdf;
 use Symfony\Component\HttpFoundation\Request;
@@ -55,7 +53,6 @@ class AppServiceProvider extends ServiceProvider
             $this->app->register(DuskServiceProvider::class);
         }
 
-        Pulse::filter(fn (Entry|Value $entry) => ! auth()->user()?->isAdmin() ?? false);
         Pulse::handleExceptionsUsing(function ($e) {
             Log::debug("An exception happened in Pulse", [
                 "message" => $e->getMessage(),

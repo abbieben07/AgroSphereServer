@@ -8,7 +8,6 @@ use App\Enums\Transaction\Narration;
 use App\Enums\Transaction\Status;
 use App\Events\Company\ActivationEvent;
 use App\Models\Account;
-use App\Models\Media;
 use App\Models\Team;
 use App\Models\Transaction;
 use App\Models\User;
@@ -23,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Propaganistas\LaravelPhone\Casts\E164PhoneNumberCast;
 use Propaganistas\LaravelPhone\PhoneNumber;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
  * @property string $title
@@ -69,8 +69,6 @@ trait TeamTrait
             ])->useFallbackUrl("https://png.pngtree.com/png-clipart/20220928/original/pngtree-business-company-logo-design-template-png-image_8640319.png")
             ->singleFile();
     }
-
-
 
     protected function baseCasts(): array
     {
@@ -135,7 +133,7 @@ trait TeamTrait
 
     public function logo(): MorphOne
     {
-        return $this->morphMany(Media::class, "model")->one()->ofMany([ "id" => "max" ], fn ($query) => $query->where("collection_name", "logo"));
+        return $this->morphMany(Media::class, "model")->one()->ofMany(["id" => "max"], fn ($query) => $query->where("collection_name", "logo"));
     }
 
     public ?User $admin {

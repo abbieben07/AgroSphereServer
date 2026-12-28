@@ -21,7 +21,7 @@ export default class Gate {
 
     before() {
         if (!this.user) return false
-        return hasRole(this.user, [Role.ADMIN, Role.MANAGER, Role.REGULATOR])
+        return hasRole(this.user, Role.ADMIN)
     }
 
     allow(action: string, model: Model | string) {
