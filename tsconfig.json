@@ -1,0 +1,41 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "ESNext",
+		"strict": true,
+		"jsx": "preserve",
+		"importHelpers": true,
+		"moduleResolution": "Bundler",
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"allowJs": false,
+		"skipLibCheck": true,
+		"noUnusedLocals": true,
+		"sourceMap": true,
+		"useDefineForClassFields": false,
+		"resolveJsonModule": true,
+		"removeComments": false,
+		"noImplicitThis": true,
+		"isolatedModules": true,
+		"forceConsistentCasingInFileNames": true,
+		"types": ["node", "jest", "vite/client"],
+		"checkJs": false,
+		"noImplicitAny": false,
+		"noEmitOnError": false,
+		"paths": {
+			"@/*": ["./resources/*"]
+		},
+		"lib": ["esnext", "dom", "dom.iterable", "scripthost", "WebWorker"],
+		"plugins": [
+			{
+				"name": "@vue/typescript-plugin"
+			}
+		]
+	},
+	"typedocOptions": {
+		"entryPoints": ["./resources/ts/app.ts"],
+		"out": "docs"
+	},
+	"include": ["./resources/**/*.ts", "./resources/**/*.d.ts", "./resources/**/*.vue", "./resources/**/*.js", "./tests/unit/**/*.ts", "./vite-env.d.ts"],
+	"exclude": ["./node_modules", "./public/**"]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Nuxt Bootstrap UI"
+  short_description: "Build data-driven responsive Nuxt interfaces"
+  default_prompt: "Use $build-nuxt-bootstrap-ui to redesign this Nuxt page with its existing components and responsive UI patterns."

@@ -1,0 +1,1418 @@
+{
+    "require": {
+        "algolia/algoliasearch-client-php": {
+            "version": "4.49.0",
+            "hash": "tree-v2:c490e760d7a475e1ce0895591663ca4e3a0a32fd9c002cfc79891b36b169acaf"
+        },
+        "aws/aws-crt-php": {
+            "version": "v1.2.7",
+            "hash": "tree-v2:be22a57eb742622a1ffba6ca86d121622eb74e75f927a8494532d5d4803badce"
+        },
+        "aws/aws-sdk-php": {
+            "version": "3.400.1",
+            "hash": "tree-v2:bf8c8899eb6bd3e54a755a21bb7033d23bc30ce8703e7f0265ac33aa6f3a6ce3"
+        },
+        "bacon/bacon-qr-code": {
+            "version": "v3.1.1",
+            "hash": "tree-v2:12897f0a1a47ba843a8c4dfa9cd986bc3d7455929b42b7005d030fdd778dc72a"
+        },
+        "beste/clock": {
+            "version": "4.0.0",
+            "hash": "tree-v2:5eed4621ba47cd1dbca1abe0688c556abb9625db071bc36fe90802253d28cb3b"
+        },
+        "beste/in-memory-cache": {
+            "version": "1.6.0",
+            "hash": "tree-v2:1a7dc6e1bd339008b14eac706df41b2c085567a42da94353cc46020d0ba2ac65"
+        },
+        "beste/json": {
+            "version": "1.7.0",
+            "hash": "tree-v2:b60ae32805a8d78ad7a48cf853b06ea6a2637d4a001e8dd05b22bbad3defea0c"
+        },
+        "brick/geo": {
+            "version": "0.13.1",
+            "hash": "tree-v2:630aea4b591b6bba8a1cdc1d926f4797a414866d70db00ddb4265abd72bbb56b"
+        },
+        "brick/math": {
+            "version": "1.0.0",
+            "hash": "tree-v2:18a4e0a903e82f19128a2a8679c0305e66f104438f01caa4b63b1cec2c6ba4dd"
+        },
+        "bugsnag/bugsnag": {
+            "version": "v3.31.0",
+            "hash": "tree-v2:4e1bbe017b5667a2e863d8d7f608abc17f22fd1e5bfc03774b34ad2dc3e8e7cc"
+        },
+        "bugsnag/bugsnag-laravel": {
+            "version": "v2.31.0",
+            "hash": "tree-v2:f6d35db7290bfca26725419aa891bd1dd66ba43c8436a488e5382afd38f34bee"
+        },
+        "bugsnag/bugsnag-psr-logger": {
+            "version": "v2.0.0",
+            "hash": "tree-v2:de89c8ac29011de9d66e60ae57b99c83eb75422a0a2c1afe763c6dfeefa26236"
+        },
+        "carbonphp/carbon-doctrine-types": {
+            "version": "3.2.1",
+            "hash": "tree-v2:0f158f3b909fc01e691ed5f5121186056232b049031e7d3a914676d49881ece5"
+        },
+        "chrome-php/chrome": {
+            "version": "v1.16.1",
+            "hash": "tree-v2:ed26bf524a0527b4dab50a42cb0e2a9ba4ddf97a06c9b6d42040d199be62901f"
+        },
+        "chrome-php/wrench": {
+            "version": "v1.9.2",
+            "hash": "tree-v2:7074dda78f01995596fcecabf32aad636fa465f15ee2f801198e4b913461f6cd"
+        },
+        "cknow/laravel-money": {
+            "version": "v8.5.0",
+            "hash": "tree-v2:9df28c5a30b86b924cf35db5f1d5c03192afce33e88dfef9a3983075b3881d31"
+        },
+        "clue/redis-protocol": {
+            "version": "v0.3.2",
+            "hash": "tree-v2:8e03c9d35ac2bf5be5ceab4f331d9c122d99273da4f7c428d1c02ceb897ab68a"
+        },
+        "clue/redis-react": {
+            "version": "v2.8.0",
+            "hash": "tree-v2:919b5f4e495641eb54043ec944915a2a83b269412e2acc85a18eadacc96ee1b8"
+        },
+        "clue/stream-filter": {
+            "version": "v1.7.0",
+            "hash": "tree-v2:988c2193f17a0fb0bdc723fb4d93ded2f2ff5d94963f2057a12871ac12a32ea7"
+        },
+        "composer/ca-bundle": {
+            "version": "1.5.14",
+            "hash": "tree-v2:820f45e4ae224607ddb286aa6eed963064e5929bae9cefba6c580efb178c11c1"
+        },
+        "composer/pcre": {
+            "version": "3.4.0",
+            "hash": "tree-v2:ed02f4e2009261111a40bc3f96d602af9d3d2b069df5578bcd5ca8641e55d583"
+        },
+        "composer/semver": {
+            "version": "3.5.1",
+            "hash": "tree-v2:31033436236e2d7e2319182098d53bd1efe172453f4bb82a9051437a28481bc1"
+        },
+        "cuyz/valinor": {
+            "version": "2.6.0",
+            "hash": "tree-v2:1d3bd02b56f36b014923f49e00c54fee437a8ed3e0e0f3b7c7eb8aa2c3b82f83"
+        },
+        "dasprid/enum": {
+            "version": "1.0.7",
+            "hash": "tree-v2:82016cbedde18f90fb0d3314cfcce52943053eca20269166154b6bc2d79e7940"
+        },
+        "defuse/php-encryption": {
+            "version": "v2.4.0",
+            "hash": "tree-v2:8b1611053de40c18961f4a1d0b52c0d8a2642d018a9e17e9726c37827f92cc0d"
+        },
+        "dflydev/dot-access-data": {
+            "version": "v3.0.3",
+            "hash": "tree-v2:05d15a85340adeabba2a95b5280336f0df3a544fcd89be9b2053e410212960b5"
+        },
+        "diglactic/laravel-breadcrumbs": {
+            "version": "v10.1.0",
+            "hash": "tree-v2:de3f3c8737b46f51058d785febebe84baf3717d2596c6743291d5a2bfcd35b55"
+        },
+        "doctrine/deprecations": {
+            "version": "1.1.6",
+            "hash": "tree-v2:8abdb22c79e82b9ea4884ab18dbaa595bb5315736231fa9e310b9d70a3ab0815"
+        },
+        "doctrine/inflector": {
+            "version": "2.1.0",
+            "hash": "tree-v2:220a8be0ed1b4c0fe4cb53530cec8bcbad2db49962deef2f9f5de47327d7855e"
+        },
+        "doctrine/lexer": {
+            "version": "3.0.3",
+            "hash": "tree-v2:ceb1d38580329ca049a57faa28bbe978bdb36d28e0118545f31582ca14166d7b"
+        },
+        "doctrine/sql-formatter": {
+            "version": "1.5.4",
+            "hash": "tree-v2:0f7266c037b7d7919bb94de64e73ff765b09dbf22d54def8eb3d83482087c0a4"
+        },
+        "dompdf/dompdf": {
+            "version": "v3.1.6",
+            "hash": "tree-v2:a758e29a02b7e4d73d25ca37b71a03ccb26e2f3b820d79d926bf9221baeb8ee1"
+        },
+        "dompdf/php-font-lib": {
+            "version": "1.0.2",
+            "hash": "tree-v2:ee094e1cfe33c107737d8158def6f11d18f3066418f01dba5e520d2c8a287a9b"
+        },
+        "dompdf/php-svg-lib": {
+            "version": "1.0.2",
+            "hash": "tree-v2:b983d0f0cf9a57b0103cb037a0a681e09a691d7438cdd1527544ae2ff645f6b4"
+        },
+        "dragon-code/contracts": {
+            "version": "2.25.0",
+            "hash": "tree-v2:e2fe881ba8e23e78e87584e463958957dd9c14c1446392d0bc67742510ee7844"
+        },
+        "dragon-code/laravel-deploy-operations": {
+            "version": "7.3.0",
+            "hash": "tree-v2:bccb57e6ca904f2e2ffd42bc4033b20c44dd74db9f88c34543dfc71a24dad68a"
+        },
+        "dragon-code/support": {
+            "version": "6.17.1",
+            "hash": "tree-v2:68a076158cedc48e1d4ca51fe13e2123d8a0adc30c97c93d47b4b8bb96c1ae88"
+        },
+        "dragonmantank/cron-expression": {
+            "version": "v3.6.0",
+            "hash": "tree-v2:de03874981dc12b8d6108e201130ed10c174926aad4e4fc0cf4362a1e6f83cb7"
+        },
+        "egulias/email-validator": {
+            "version": "4.0.4",
+            "hash": "tree-v2:7621e009898aea85dfa2ad91d25a3441db9ef5bf90a1b55e9b8396b3a43830f9"
+        },
+        "evenement/evenement": {
+            "version": "v3.0.2",
+            "hash": "tree-v2:5bf08ea1a28ca2559ae1b79a9e99cb3bfd5c33cf13a4b8ce7cc943461473e4e3"
+        },
+        "ezimuel/guzzlestreams": {
+            "version": "4.1.0",
+            "hash": "tree-v2:a30d51baebd73ade04df41358b8ac26c67d845aab79df1378e534fbb967b58c4"
+        },
+        "ezimuel/ringphp": {
+            "version": "1.4.1",
+            "hash": "tree-v2:28aaa457e84ea9ed40a851c81c04755fb13f561dedeb265e904251f50ee7ae42"
+        },
+        "facade/ignition-contracts": {
+            "version": "1.0.2",
+            "hash": "tree-v2:d79851d06641d8226a4b5f91ca2d675bd0ced304d91692cd915a66af12508995"
+        },
+        "fakerphp/faker": {
+            "version": "v1.24.1",
+            "hash": "tree-v2:b6f3d0f8ca79f98400b0df7c2a29004dbd9e3f39f39125ecfd5613e38b9ff6a3"
+        },
+        "fig/http-message-util": {
+            "version": "1.1.5",
+            "hash": "tree-v2:fcf87d2adf5a7796f4c3c4dfd0bd761cf1196956028c2da593327df97e01bec8"
+        },
+        "filp/whoops": {
+            "version": "2.18.6",
+            "hash": "tree-v2:9e7a14fae92fb54a85c3a616c342df39ed49daa32622a4a21e1a281b14be6fb7"
+        },
+        "firebase/php-jwt": {
+            "version": "v7.2.1",
+            "hash": "tree-v2:270603953b72218f417df9fa995b4d833b712b3a2a0d19d1d83f6e5c5ffa7875"
+        },
+        "fruitcake/php-cors": {
+            "version": "v1.4.0",
+            "hash": "tree-v2:843a0fd0c0519e1e8e46ce45b613feb881065e0a5687b359660900b7be3d0094"
+        },
+        "garygreen/pretty-routes": {
+            "version": "1.0.15",
+            "hash": "tree-v2:a22512abb5adcc2e05d6c5e9103d6f899fa20d285b3985b276f36776cd2aca02"
+        },
+        "giggsey/libphonenumber-for-php-lite": {
+            "version": "9.0.41",
+            "hash": "tree-v2:a3ef53afa63eb4a2177dd4e8266c306f9d1ae8a6ac4cf2d1fdfb2a79d138120b"
+        },
+        "google/auth": {
+            "version": "v1.55.1",
+            "hash": "tree-v2:ddd6388652993ba4a4d18dac6cd7149f6665fb50b7d62c3544ac22ee29091dbe"
+        },
+        "google/cloud-core": {
+            "version": "v1.73.5",
+            "hash": "tree-v2:576d7722db8d2243bd1d335af127a66f057238c044ef563e5793090b4c3a7eea"
+        },
+        "google/cloud-storage": {
+            "version": "v2.5.5",
+            "hash": "tree-v2:b2d302b842ffa8eb9316827a52c7fb7515bef3e6dd5df8a71dbad9277db639f4"
+        },
+        "google/common-protos": {
+            "version": "4.14.3",
+            "hash": "tree-v2:09304fb5702256e3b2ce5d7e6ecd9652e59af2e594e029c9c3f4f3adc7f42059"
+        },
+        "google/gax": {
+            "version": "v1.51.0",
+            "hash": "tree-v2:45a5a1b494c82320c2decd83d03f38aaab12c86868241bc9df8804a83f6a1c78"
+        },
+        "google/grpc-gcp": {
+            "version": "0.4.2",
+            "hash": "tree-v2:e0830a9e8fe373e223a48400cf7dcf25ef9ea181abc14d3793b959eed8007239"
+        },
+        "google/longrunning": {
+            "version": "0.8.5",
+            "hash": "tree-v2:6d2dc7557e83560eaaa0f9bcbd5bc71cef8f021ef2f7b11fa83dbe55f1df7783"
+        },
+        "google/protobuf": {
+            "version": "v5.36.2",
+            "hash": "tree-v2:46b3debfc4beb5f66eb96a913379b2335087213572f3896e1e8dd7b4c50f0114"
+        },
+        "graham-campbell/result-type": {
+            "version": "v1.2.0",
+            "hash": "tree-v2:19182f95f7c4750192e6cfe25b1f769686638fc59e5517710472b9f2b68315e7"
+        },
+        "grpc/grpc": {
+            "version": "1.82.0",
+            "hash": "tree-v2:406a65c6439df8b4b697e94984653411ddfda946f514ba1411fcb81618c57a7e"
+        },
+        "guzzlehttp/guzzle": {
+            "version": "7.15.5",
+            "hash": "tree-v2:52f341c0bf614afe1fbd26362999adb2a746dd90cc5fc1f7a610f923b1b670a0"
+        },
+        "guzzlehttp/promises": {
+            "version": "2.5.3",
+            "hash": "tree-v2:fd057dc4b4c991c686151e9e6cb938c9c429c389becaa8d0607a4ce15a804f10"
+        },
+        "guzzlehttp/psr7": {
+            "version": "2.13.1",
+            "hash": "tree-v2:7607132af9efdbe31c5a6d8b92d4cac549bb4e4141caec6b0d917e813c201a19"
+        },
+        "guzzlehttp/uri-template": {
+            "version": "v2.0.1",
+            "hash": "tree-v2:c5f332afdb641a8e51865f5fe4448a3c4c2d9ec959e76360003b5489525deaf6"
+        },
+        "hryagstn/laravel-scalpel": {
+            "version": "v1.11.0",
+            "hash": "tree-v2:95dd4086b74995250272b55cd0058efc166b362b2204e78670357044c6d70833"
+        },
+        "http-interop/http-factory-guzzle": {
+            "version": "1.2.1",
+            "hash": "tree-v2:87f6b8e369b06e2522f4b4c43748fd4a1ffa5f93dc023c8e0e9d6b1b72884a4c"
+        },
+        "inertiajs/inertia-laravel": {
+            "version": "v3.5.1",
+            "hash": "tree-v2:a2498344d56c1b46c0f241a886a33f4538fa05e9868ba3b601a9cede960f61ea"
+        },
+        "kevinrob/guzzle-cache-middleware": {
+            "version": "8.0.0",
+            "hash": "tree-v2:3863b82992e441f7ad2e26ce45155745d2ed80872f5e7bd0cf214beaeac4f1bd"
+        },
+        "knuckleswtf/scribe": {
+            "version": "5.11.0",
+            "hash": "tree-v2:7108ec2a9e0e4f6c0035670b3749feb288ad14af714dc0b4da91781d77a9f4d0"
+        },
+        "kreait/firebase-php": {
+            "version": "8.6.0",
+            "hash": "tree-v2:ee6e500973d381c1f5d2794e99cf89ec633e188b570a9ae87ba03a32f8b03410"
+        },
+        "kreait/firebase-tokens": {
+            "version": "5.6.2",
+            "hash": "tree-v2:774495668f4eac3323ac3c10f26105f84fa33c475c456bc6e6dee91020b3c3dd"
+        },
+        "laminas/laminas-diactoros": {
+            "version": "3.9.0",
+            "hash": "tree-v2:a96235360b43645eb30bed80af9e8b1e4f60b80fefd1eb980e1e33f1549a7c6e"
+        },
+        "laravel/fortify": {
+            "version": "v1.41.0",
+            "hash": "tree-v2:c83c0f5adf29f804a91b34c62798f3daa71152a6b0ba5b89859224f93067d250"
+        },
+        "laravel/framework": {
+            "version": "v13.35.0",
+            "hash": "tree-v2:862428a89369e09b33dee255707d3c5d05dfffdc5bf880ce97418d0e7853d24b"
+        },
+        "laravel/horizon": {
+            "version": "v5.50.0",
+            "hash": "tree-v2:524ba1806df3f59f4daafd5db7e6c7a3767a1297396303b14dc11f129f73c4eb"
+        },
+        "laravel/octane": {
+            "version": "v2.21.0",
+            "hash": "tree-v2:a44c56960840fe1e89209148d513f43f70a22370e70ed1733d2375925c91b0af"
+        },
+        "laravel/passkeys": {
+            "version": "v0.2.1",
+            "hash": "tree-v2:788db1215e7e8c6cb282ee115d4b7570a7f30eb763a53b40417df4b7c5a4981c"
+        },
+        "laravel/passport": {
+            "version": "v13.9.0",
+            "hash": "tree-v2:48051cac4b30d4cbfdc13679fce380de6cd8321d2110a93b32d498fd80944f58"
+        },
+        "laravel/prompts": {
+            "version": "v0.3.25",
+            "hash": "tree-v2:dce652f3fc4122957005efbb012d951105499fe8b44d9b9c1cc256671f45283e"
+        },
+        "laravel/pulse": {
+            "version": "v1.8.1",
+            "hash": "tree-v2:eda5a599c1823633c804299845846cc1089b93e0379858670dadc301e28d5090"
+        },
+        "laravel/reverb": {
+            "version": "v1.12.0",
+            "hash": "tree-v2:ccc8b90a2d1039edd725f432f001e6001a87796858f127609d1686d06921816f"
+        },
+        "laravel/sanctum": {
+            "version": "v4.3.3",
+            "hash": "tree-v2:63830d35780274f01c5f4999126781fb3de75408055c7ec4aac8bdf2d432c314"
+        },
+        "laravel/scout": {
+            "version": "v11.9.0",
+            "hash": "tree-v2:6cb5e385b1f9112e8119a23902c84e2d9b272178f18a46091d6781ce293a507b"
+        },
+        "laravel/sentinel": {
+            "version": "v1.1.0",
+            "hash": "tree-v2:2893786cf018af94219a831c0e4056110487dd448a8dd32f80c936760a180115"
+        },
+        "laravel/serializable-closure": {
+            "version": "v2.1.0",
+            "hash": "tree-v2:46e235154eb6a796d4dc4365dc4c2fd1bc4abb91f2235b7741061116a06e0637"
+        },
+        "laravel/telescope": {
+            "version": "v5.25.0",
+            "hash": "tree-v2:0f4533a8cf650d1b6d502259871f92ca39120c2859a7fd1d78212aceec2f015c"
+        },
+        "laravel/tinker": {
+            "version": "v3.0.2",
+            "hash": "tree-v2:07c01215fec4bef8c1a223bba86119b769ab70dd45d7013834d3dfcdf8046fea"
+        },
+        "lcobucci/jwt": {
+            "version": "5.6.1",
+            "hash": "tree-v2:17608d220d78f38cc0503d6ce6defe5319948eacf13dc8c13b36e3e30c74e6a1"
+        },
+        "league/commonmark": {
+            "version": "2.10.3",
+            "hash": "tree-v2:ee619e9faf2cbab26a72cb89c809211c91e772fecf8c1a3cbc5e98f8a1233db2"
+        },
+        "league/config": {
+            "version": "v1.2.0",
+            "hash": "tree-v2:b454eb2bd1b250346c7d0af0e5b3caaeafa1b21468bca4ff4601a6a7bd91baae"
+        },
+        "league/event": {
+            "version": "3.0.3",
+            "hash": "tree-v2:42c832dc4fbdde003489a7c782b1f4e578e4fe5ff81ce6d37e98b770df54c747"
+        },
+        "league/flysystem": {
+            "version": "3.36.0",
+            "hash": "tree-v2:420e48fea76c143b41f4a8c1516031dc09ebb7e6367321af317e0a48fa998320"
+        },
+        "league/flysystem-aws-s3-v3": {
+            "version": "3.35.3",
+            "hash": "tree-v2:b444006b5245a442e5623e546c1d49d3150330574d27da41ea2da01230df0938"
+        },
+        "league/flysystem-google-cloud-storage": {
+            "version": "3.34.0",
+            "hash": "tree-v2:d67f60d32d3adeb98799cce283135e9ff92e17cbff2ebc77edf2a9fea7ec78a3"
+        },
+        "league/flysystem-local": {
+            "version": "3.35.3",
+            "hash": "tree-v2:7dba7c9670489313d3604b6a2801a152cf455b5e0d428bf721efda7ea37a5000"
+        },
+        "league/mime-type-detection": {
+            "version": "1.17.0",
+            "hash": "tree-v2:1726a64b700472e12c6e5917132914a632350a91b90816cc3c5940ddea1f92d7"
+        },
+        "league/oauth2-server": {
+            "version": "9.4.1",
+            "hash": "tree-v2:f62c409a67fb59db366f46e24b784ccca0a5ec2ae9934b98a0ffb11930a183fa"
+        },
+        "league/uri": {
+            "version": "7.8.1",
+            "hash": "tree-v2:4397d51a8c4e6080a42f161000bf9db6e73840654aff3cc445f27b405c36ab5c"
+        },
+        "league/uri-interfaces": {
+            "version": "7.8.1",
+            "hash": "tree-v2:227c217ed67b9cd48cc589867bf18379e95858e068724b8fbef94713311b024e"
+        },
+        "livewire/livewire": {
+            "version": "v4.4.7",
+            "hash": "tree-v2:7854e9ca41046df8c09478b95e36de3cc6db43b7035d24ecc15ca1b4297657c1"
+        },
+        "maatwebsite/excel": {
+            "version": "4.0.4",
+            "hash": "tree-v2:66324309422b2895dffa939e83f65a747a733927ff4fb2c45d39f8ac6fdef86f"
+        },
+        "maennchen/zipstream-php": {
+            "version": "3.2.2",
+            "hash": "tree-v2:44ab69566920170613a1fa71ea0441fc6f9554962f3868eef9010ebea45986e4"
+        },
+        "markbaker/complex": {
+            "version": "3.0.2",
+            "hash": "tree-v2:cab80bf80942c5829b8e338fa449f3d0f453ff60628f95729ee7c60b2fa74cce"
+        },
+        "markbaker/matrix": {
+            "version": "3.0.1",
+            "hash": "tree-v2:64b460e7d602cf0867397454df8abddd3a6e207eaac607e811fe98169e566bb9"
+        },
+        "masterminds/html5": {
+            "version": "2.11.0",
+            "hash": "tree-v2:cf59eb1bf198ba4ff476632ccf163eb6654e13ae93b09941087b9fbd55d8b567"
+        },
+        "meilisearch/meilisearch-php": {
+            "version": "v1.17.0",
+            "hash": "tree-v2:f835e81be12535320dc3d914c97373954bd4b40b3dd1c7959452af0448288af1"
+        },
+        "mike-bronner/laravel-model-caching": {
+            "version": "13.1.11",
+            "hash": "tree-v2:c78204a827ef470db8fef7de50475c04fefaf6294841b0681eb361c72c88f7a0"
+        },
+        "mikebronner/laravel-pivot-events": {
+            "version": "13.1.0",
+            "hash": "tree-v2:8552956dff36f1c0d6261f97d8c15e60ad82dc6d5e0aa491cd621d3c4c107166"
+        },
+        "moneyphp/money": {
+            "version": "v4.9.0",
+            "hash": "tree-v2:817bf35940512ff729fba3477644594f5c0361d1cb0df9ee2de3b8ae6be139c0"
+        },
+        "monicahq/laravel-cloudflare": {
+            "version": "4.1.0",
+            "hash": "tree-v2:ae7b8a0cd1f12961964cac546652ec26c50f596baceac57ce6f33bf5d9181c00"
+        },
+        "monolog/monolog": {
+            "version": "3.12.1",
+            "hash": "tree-v2:bb7a293a3ba00d6ca00220a74a07a194fa22bdde721ae8533e8773c7c3589cc4"
+        },
+        "mpociot/reflection-docblock": {
+            "version": "1.0.1",
+            "hash": "tree-v2:a8f3f0a5aaf07c28732df7ffae5c716a027ef78360f9fc05c7d9f7df3addd034"
+        },
+        "mtdowling/jmespath.php": {
+            "version": "2.9.2",
+            "hash": "tree-v2:c87e5d6482253928932f38ada2184333cccc8be28081642f4f1b41dc66734822"
+        },
+        "nesbot/carbon": {
+            "version": "3.14.2",
+            "hash": "tree-v2:cde352510d39b5e4d3f3179cf77984f2c70148599eff717f751cd0c9c1bcc671"
+        },
+        "nette/schema": {
+            "version": "v1.3.6",
+            "hash": "tree-v2:502542dfdcfa7c69b22954a883a7605ef7c0d399a15df5fa09aaf695d437b358"
+        },
+        "nette/utils": {
+            "version": "v4.1.5",
+            "hash": "tree-v2:98a3f1d758153bf83c6da5b98625cb4b1ad1105369e07cb24ea29f60eff0ab63"
+        },
+        "nikic/php-parser": {
+            "version": "v5.9.0",
+            "hash": "tree-v2:bcacf1331427ef1203828abd4716eae2d19aa68027126caa55860acf46057cf7"
+        },
+        "nunomaduro/collision": {
+            "version": "v8.9.5",
+            "hash": "tree-v2:937038b0d056a8bcf7697a75ce737986eccb501a325645cf05d679e7befcf39e"
+        },
+        "nunomaduro/termwind": {
+            "version": "v2.4.0",
+            "hash": "tree-v2:19bb7af2b1ec2c1a8187fca9af3615fe7ba53c12948053951f9175a1a03a0e48"
+        },
+        "nyholm/psr7": {
+            "version": "1.8.2",
+            "hash": "tree-v2:13ffe5426fb64cceca6901fa1055a0688ec899fa490c81c1a63132b2d25d7ce4"
+        },
+        "opensearch-project/opensearch-php": {
+            "version": "2.7.1",
+            "hash": "tree-v2:9516d0d0ca856ac114fa2cd580bf0a0898cb1a5495622ce7100cfb69dd1bee5a"
+        },
+        "paragonie/constant_time_encoding": {
+            "version": "v3.1.3",
+            "hash": "tree-v2:49dd6b293347e87932021f7c295f914e69623eafd76080a2799b14139a1a51e8"
+        },
+        "paragonie/random_compat": {
+            "version": "v9.99.100",
+            "hash": "tree-v2:3f247d4e9da196031d5ee2754558e7dc17e8d63d7506320fa384d0432c5450d1"
+        },
+        "parsedown/parsedown": {
+            "version": "1.8.0",
+            "hash": "tree-v2:bd19c125736dfa7f8fe690ada1132eb3f2a7fb9159755c63e921b06b1f238a78"
+        },
+        "php-http/client-common": {
+            "version": "2.7.3",
+            "hash": "tree-v2:ad67d5fb90ce1ac4a857dfe71f46052593aad2bb88f5e1a144f0523208bd9710"
+        },
+        "php-http/discovery": {
+            "version": "1.20.0",
+            "hash": "tree-v2:5a57a82b4af38571032c1c624c44fab322e4e20ad71793ecd4fb7c7463865c90"
+        },
+        "php-http/httplug": {
+            "version": "2.4.1",
+            "hash": "tree-v2:a494dee26f24ae6722361b0cbf4a52a235554dc8cfe3c72d7144218e1b78d74d"
+        },
+        "php-http/message": {
+            "version": "1.16.2",
+            "hash": "tree-v2:7126fe67660b0f04c83d0a8fae5d5ace77ca97d5bba5b7489e748418a2d304b1"
+        },
+        "php-http/promise": {
+            "version": "1.3.1",
+            "hash": "tree-v2:ebc2318d914abb9e086c19acde94b3e3d8658ba103b2b92f16106639dcd9a766"
+        },
+        "php-units-of-measure/php-units-of-measure": {
+            "version": "v2.2.0",
+            "hash": "tree-v2:3184352828680d5d73f2075373a0717bfedfa3c0ae4e05d164834c5d4ee3c6d5"
+        },
+        "phpdocumentor/reflection-common": {
+            "version": "2.2.1",
+            "hash": "tree-v2:b5e96fe132bff07f74d641a9d92eed23f59de9bf11828c15afe4b0a79efede7f"
+        },
+        "phpdocumentor/reflection-docblock": {
+            "version": "6.0.3",
+            "hash": "tree-v2:d4455a70c012b399cab192e5b46fc8609741b8c54d1d8d2ca241b51011f602e1"
+        },
+        "phpdocumentor/type-resolver": {
+            "version": "2.1.0",
+            "hash": "tree-v2:b38f8e64f9e625074fc0b7f271a4f4d8100e7e0771c54ae2fae397fe68a45ea0"
+        },
+        "phpoffice/phpspreadsheet": {
+            "version": "5.10.0",
+            "hash": "tree-v2:d0d855a4870ff9acbef2855c1aebf87693f057c741e8b73ef2fbd279a8d07122"
+        },
+        "phpoption/phpoption": {
+            "version": "1.10.0",
+            "hash": "tree-v2:88bf58174c3d5e79cc8ba99f6a072fc4c26e4aea72ad093b5d5a43d3d46ccea4"
+        },
+        "phpseclib/phpseclib": {
+            "version": "4.0.2",
+            "hash": "tree-v2:fcaeea1d393eb6f504e9015130b065667381e6449d0c321d1b2d5a5f124becb4"
+        },
+        "phpstan/phpdoc-parser": {
+            "version": "2.3.6",
+            "hash": "tree-v2:871a2c3e3fce5505337233418c37cdac1515c9824110bf602cbb8216b4fab7cb"
+        },
+        "pragmarx/google2fa": {
+            "version": "v9.1.0",
+            "hash": "tree-v2:c4e6d87c5e09946a20bedb4a4c1b68f39385d1cef45b17bd9bec517e39479d2b"
+        },
+        "propaganistas/laravel-disposable-email": {
+            "version": "2.5.3",
+            "hash": "tree-v2:2e0f9c1f97b979e228a11942c65d955b0ed7a29bdb33913c6d4fd87be716f3ec"
+        },
+        "propaganistas/laravel-phone": {
+            "version": "6.1.0",
+            "hash": "tree-v2:5893cb4c14beff81e4f32d3f96e6a402030d2874d14e2655c23a047955757d63"
+        },
+        "psr/cache": {
+            "version": "3.0.0",
+            "hash": "tree-v2:ac46f271c3134fa0193f61ed54dab6b7cf822030f0b249f8c54f51a1803c867d"
+        },
+        "psr/clock": {
+            "version": "1.0.0",
+            "hash": "tree-v2:2a7e0fd2ce370b76b21dafdf64121892c972ca91f4bed220b3505db4ec870674"
+        },
+        "psr/container": {
+            "version": "2.0.2",
+            "hash": "tree-v2:e5aaa33e7ad4cc518518e652f7435918c83ef034fa359b53731e10501eb6d682"
+        },
+        "psr/event-dispatcher": {
+            "version": "1.0.0",
+            "hash": "tree-v2:091c7ba644dd4b46f4ca5a1e99e696b646f8a2a87821a8ca36e3328aba6fa182"
+        },
+        "psr/http-client": {
+            "version": "1.0.3",
+            "hash": "tree-v2:50063ed6dde84d09a63437f58a953b8aa0fdd3fcab44d5d8688a89fc48130f07"
+        },
+        "psr/http-factory": {
+            "version": "1.1.0",
+            "hash": "tree-v2:dde23cb9ba5cc39c10acd8ade52be90b01927cc77ba64e3a7db3abe7c98f40ec"
+        },
+        "psr/http-message": {
+            "version": "2.0",
+            "hash": "tree-v2:a9575ef4779a21eb0d3f04a1e2f0f008e67785cc86d750046a13455f9266ff41"
+        },
+        "psr/http-server-handler": {
+            "version": "1.0.2",
+            "hash": "tree-v2:9e635a1d02dd14b561dd2c089058f4626ff1e9d74edd38d0df62b43f3f1cffd7"
+        },
+        "psr/http-server-middleware": {
+            "version": "1.0.2",
+            "hash": "tree-v2:cbb42dff78beac4f5e595c5ec011c82fbd193f71461225515ec10f7c76f49c40"
+        },
+        "psr/log": {
+            "version": "3.0.2",
+            "hash": "tree-v2:0f88d9371ba05c1791394f2e0a56979e1e17258f9bea9519ffc51f11c85b7844"
+        },
+        "psr/simple-cache": {
+            "version": "3.0.0",
+            "hash": "tree-v2:1854aa6d2cd53968d44c1fddcde547872925142ee6a5dea8d183b3a9e9551b7c"
+        },
+        "psy/psysh": {
+            "version": "v0.12.24",
+            "hash": "tree-v2:c518e85e74d1aef81854220186172a87c7e1553652d35eff97655015389e5404"
+        },
+        "pusher/pusher-php-server": {
+            "version": "7.3.0",
+            "hash": "tree-v2:c7713b62c33d0f6504f5226e33be144a1255125ec013abfe5ee06fa619c4a340"
+        },
+        "ralouphie/getallheaders": {
+            "version": "3.0.3",
+            "hash": "tree-v2:db666a4e690725b904b5de22a95b230e08ba09f45559a03b32ffb933b0abb75f"
+        },
+        "ramsey/collection": {
+            "version": "2.1.1",
+            "hash": "tree-v2:ad16df2a5b3611348dc88ba0a921d27b7e074406ff667ca547c6a3579734972c"
+        },
+        "ramsey/uuid": {
+            "version": "4.9.4",
+            "hash": "tree-v2:68d8f0c8847e8275812a7af6335ada47d71f8534bb96c5b54ea18141e4739d77"
+        },
+        "ratchet/rfc6455": {
+            "version": "v0.4.1",
+            "hash": "tree-v2:f8ab0e11b00c48fdfa9849073c663a21708c640f4f6a054fdf330c0e66b7c32c"
+        },
+        "react/cache": {
+            "version": "v1.2.0",
+            "hash": "tree-v2:303d5bc29045a7370e96e9760540265fe0df3639cfb03a0914a09e3b71d85cea"
+        },
+        "react/dns": {
+            "version": "v1.14.0",
+            "hash": "tree-v2:59869424ef3faf16394bfd6957d3d42cdff87f7234ef1190b4028c56dfc8dc89"
+        },
+        "react/event-loop": {
+            "version": "v1.6.0",
+            "hash": "tree-v2:0b4ee3a9e74158fc9a291bc3e44f74ded61bd2ecf5752f53b04936bb86890e96"
+        },
+        "react/promise": {
+            "version": "v3.3.0",
+            "hash": "tree-v2:dea9b667d543e827b3640262c29c5c2348ee7535045fbb5ea9fd05b65526e8c4"
+        },
+        "react/promise-timer": {
+            "version": "v1.11.0",
+            "hash": "tree-v2:40aacf5a4884e1c2a1c8f51e5db11daaea6486b8c92439eeaedaf8d54589b1bf"
+        },
+        "react/socket": {
+            "version": "v1.17.0",
+            "hash": "tree-v2:4809bfe68cb0b7634391369c426e336355c696862bce27bf3314411293d7a493"
+        },
+        "react/stream": {
+            "version": "v1.4.0",
+            "hash": "tree-v2:24cd9a269d6eef586865cd4525abfa3068f55e7c634a0d938071300df371fbb1"
+        },
+        "rize/uri-template": {
+            "version": "0.4.2",
+            "hash": "tree-v2:8e59ac33363cb433b5469cf50a25fa30bfebb2cfc27f09b5c6df596da6b8ea5b"
+        },
+        "roadrunner-php/roadrunner-api-dto": {
+            "version": "v1.18.0",
+            "hash": "tree-v2:cf36aa69d768bf1e49db1ff01db2ed0fe8ba297e11df270e6d6e56733729835c"
+        },
+        "sabberworm/php-css-parser": {
+            "version": "v9.5.0",
+            "hash": "tree-v2:4d33172f0999ae51f23803075a6a0b7079f26a60681649ed5973fc9e3c38aeaf"
+        },
+        "shalvah/upgrader": {
+            "version": "0.6.0",
+            "hash": "tree-v2:d57ac356f1d9affd29f655e683bf624d6d4e2bc7654fc7ab78c6ae513d8674ef"
+        },
+        "spatie/backtrace": {
+            "version": "1.8.2",
+            "hash": "tree-v2:4f33e38138383ac77d64aca8cddf65a1d3e9357eb0613965a01dfdc9c7fbce88"
+        },
+        "spatie/browsershot": {
+            "version": "5.4.0",
+            "hash": "tree-v2:f1e149f5b333488ea183a13b20538cab251974520f5a4abe97278bb63f8f4470"
+        },
+        "spatie/db-dumper": {
+            "version": "4.1.1",
+            "hash": "tree-v2:070271f9ed9ca6dbc4e0d4365487a27a476e18797fd220481d9b0d02eba9d3ba"
+        },
+        "spatie/enum": {
+            "version": "3.13.0",
+            "hash": "tree-v2:204859dcdb826258e66e4f83b9dc6592b1bc91cb7ab50a2af480b44d82bb2203"
+        },
+        "spatie/error-solutions": {
+            "version": "1.1.3",
+            "hash": "tree-v2:02852b9107d55cdba86f8320129525f5cadace1795c2b1154a67a0c55ffd0973"
+        },
+        "spatie/flare-client-php": {
+            "version": "1.11.1",
+            "hash": "tree-v2:5a5e005606653cccdd2a46e1c265af3d2ce2cd9b1325592614145bf202375bcd"
+        },
+        "spatie/ignition": {
+            "version": "1.16.0",
+            "hash": "tree-v2:c2375decebd5cb73a43a5766bcefdaaedec0052f18a8dc1b579a77ce11811adf"
+        },
+        "spatie/image": {
+            "version": "3.9.7",
+            "hash": "tree-v2:cdca1c98131652453b3d6c9c0c22c8eb6ee49078453c92cbd2158a9fca99a195"
+        },
+        "spatie/image-optimizer": {
+            "version": "1.10.0",
+            "hash": "tree-v2:90245602609513aef0b4d970fbe8ffaa1b4239d4d36202f5243fd870c19797de"
+        },
+        "spatie/laravel-backup": {
+            "version": "10.3.3",
+            "hash": "tree-v2:7a3fa49d29b7c5714312d7272ff927b662cae5bd9224c7edfe0991a0a455bdaa"
+        },
+        "spatie/laravel-data": {
+            "version": "4.23.0",
+            "hash": "tree-v2:6391465cf6c5a21d901a30b4df29c3039e5e0accb6b41a0c3c71bb4f2b3deb67"
+        },
+        "spatie/laravel-google-cloud-storage": {
+            "version": "2.4.1",
+            "hash": "tree-v2:9c6b5c2a4f2004068c9f84e15bd685774e96422c1ed8034af23d7bfc9f371a93"
+        },
+        "spatie/laravel-health": {
+            "version": "1.40.2",
+            "hash": "tree-v2:f3f79d60b1366ada78c871d54ebf49417b76cc88daf040ec27be1008a4e7fc80"
+        },
+        "spatie/laravel-ignition": {
+            "version": "2.12.0",
+            "hash": "tree-v2:dd9445125fc384004a2f66d2727d42bb493114bfb41666f77efaa8c736b777b4"
+        },
+        "spatie/laravel-medialibrary": {
+            "version": "11.23.9",
+            "hash": "tree-v2:0a891f3cdbb8287e497441139be3fd39c257c8af6bd0c0baf6471f658b1e7aa7"
+        },
+        "spatie/laravel-package-tools": {
+            "version": "1.93.3",
+            "hash": "tree-v2:4ae3f9910639e24ebdb2ee3220edcf93e27a380890e8c8442e361d113951e575"
+        },
+        "spatie/laravel-pdf": {
+            "version": "2.14.0",
+            "hash": "tree-v2:78fc9f0f9a3852edc5206f80b6b54eb3154232ff1317b5f3cff629a026015a99"
+        },
+        "spatie/laravel-permission": {
+            "version": "8.3.0",
+            "hash": "tree-v2:59f4476b1983ed360e675789e690b1fd46b50ed22ef7ae7a9b835ea94f0aad7f"
+        },
+        "spatie/laravel-signal-aware-command": {
+            "version": "2.1.2",
+            "hash": "tree-v2:3ca2dfe285b7e80b61ed799f42eb0d4a18bf69f3cab40d6c3572a010d14d7524"
+        },
+        "spatie/laravel-sluggable": {
+            "version": "4.0.3",
+            "hash": "tree-v2:39a34471edf52e5d234e52f5d059d78e32595fb998b52ef34c72ddb495c7140b"
+        },
+        "spatie/pdf-to-image": {
+            "version": "3.5.0",
+            "hash": "tree-v2:abaff68f42bde70bbd8fd2c3dda345c74d597df7994a8deab4b1f60314558eed"
+        },
+        "spatie/php-structure-discoverer": {
+            "version": "2.4.4",
+            "hash": "tree-v2:1aa3de6b429a12a5a58af48f8e9721d349df02ace12561b8430ca769f866b468"
+        },
+        "spatie/regex": {
+            "version": "3.1.1",
+            "hash": "tree-v2:cfe96a53120adbb91cb34d28b8a0f4ecac1bfc5ade22ba537e1a3c240978b3c5"
+        },
+        "spatie/temporary-directory": {
+            "version": "2.4.0",
+            "hash": "tree-v2:43192d672f7cb3099748b2a256e209856e0b298035b4a47415ea0d8cf92c26ee"
+        },
+        "spiral/core": {
+            "version": "3.17.2",
+            "hash": "tree-v2:937f943d87e5d0c58c5f2e9922ee28c67f701fb7df66f9565ba244ef13c805ee"
+        },
+        "spiral/goridge": {
+            "version": "4.2.2",
+            "hash": "tree-v2:60160512a2c3edff407b322b638808f76f1f14db6e19a703b934d69175e1d688"
+        },
+        "spiral/hmvc": {
+            "version": "3.17.2",
+            "hash": "tree-v2:bf4d4f69825f9c5a7f1a871d661e3f8706f398d48ced632a5a241a249df8b08c"
+        },
+        "spiral/interceptors": {
+            "version": "3.17.2",
+            "hash": "tree-v2:5fc4a76d844905fb4671e4c28b83d1733257a463381cba48240dc26db6eec833"
+        },
+        "spiral/logger": {
+            "version": "3.17.2",
+            "hash": "tree-v2:4036212768374a0f02df3c6b1451f87f0cba8031873d0f3e6a4850f08a3c9bd1"
+        },
+        "spiral/roadrunner-cli": {
+            "version": "v2.7.2",
+            "hash": "tree-v2:5a4f2806e565a401c28a5d3e229584ea7bc0394b54456a5fda68fd9c81efeb20"
+        },
+        "spiral/roadrunner-http": {
+            "version": "v4.1.0",
+            "hash": "tree-v2:69c5f4dfab0214034fabc4af61e422fac4f0b28ade22f38a24fe254c7844a6ea"
+        },
+        "spiral/roadrunner-worker": {
+            "version": "v3.6.2",
+            "hash": "tree-v2:a70730045aaaa6a64d099230d6819a8c0bb50982462596464863a6bde367c468"
+        },
+        "spiral/security": {
+            "version": "3.17.2",
+            "hash": "tree-v2:c5dfd923781deff02eadecbdbf5f387aef76a44e00b297e7ad248aa745b6bcba"
+        },
+        "spiral/tokenizer": {
+            "version": "3.17.2",
+            "hash": "tree-v2:418181e238bd9758cd41973adcbe1ddd98ecd37748dffb1d1c0dae2ebd04afa5"
+        },
+        "spomky-labs/cbor-php": {
+            "version": "3.4.2",
+            "hash": "tree-v2:5017024176dcdeeec0e9224abdc211bdad50da7d66d71fd4a7b5f4412b523290"
+        },
+        "spomky-labs/pki-framework": {
+            "version": "1.6.3",
+            "hash": "tree-v2:8878022c5dc6d32ad0c56bb2806806d5ff1602ae9a10f5bbccd8027283ae8943"
+        },
+        "staudenmeir/belongs-to-through": {
+            "version": "v2.18",
+            "hash": "tree-v2:52c688f0ba1671fec4c80bc3d14eb9c8a986d6c2b25ec1111b3546b2c0cfc567"
+        },
+        "staudenmeir/eloquent-has-many-deep": {
+            "version": "v1.22.1",
+            "hash": "tree-v2:3aa6919bbde78dbc6dbdae871aa6fcf13248ec8354187dac5a553f6c8bc00e2a"
+        },
+        "staudenmeir/eloquent-has-many-deep-contracts": {
+            "version": "v1.4",
+            "hash": "tree-v2:42a1c6924598ab3d05b48f704b6678e134132af350b022197fde32e7a8275465"
+        },
+        "symfony/clock": {
+            "version": "v8.1.0",
+            "hash": "tree-v2:7888f31d60c29c4f777204510e9a60a557c98a4e480efe5d9eb13dd617bf21f1"
+        },
+        "symfony/console": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:f790529f70a0d3b057c798e9e9da515116eb8dd00d046cafb3785162f9e219d1"
+        },
+        "symfony/css-selector": {
+            "version": "v8.1.6",
+            "hash": "tree-v2:d8c1eda011461f48443b0fcb1d607979dea4d8f0c1e9e85cee5e9d2f27613cc8"
+        },
+        "symfony/deprecation-contracts": {
+            "version": "v3.7.1",
+            "hash": "tree-v2:5833e98c5092cd02ed429ffd459b82b158f20393ef0b0ec2e06b2833d7efe838"
+        },
+        "symfony/error-handler": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:92f6220ad210ad53ab79fbaffc164701910243b3bea6ff9dfb70bed8f46c94ae"
+        },
+        "symfony/event-dispatcher": {
+            "version": "v8.1.5",
+            "hash": "tree-v2:44ed3dd86aee506338f18bd5293ebfd1e23ead8659903a8bc020cd1a263dba0a"
+        },
+        "symfony/event-dispatcher-contracts": {
+            "version": "v3.7.1",
+            "hash": "tree-v2:0ac7e6b0bd6da93975ac9b3ec9f41aa596e9c1c6217813797d1e8bb64be89139"
+        },
+        "symfony/filesystem": {
+            "version": "v8.1.6",
+            "hash": "tree-v2:0988ddfa5dbfd1d49f57b456feac3132e9ad72c09a8e994b3edcdbb3d8a48a4f"
+        },
+        "symfony/finder": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:d0f75ce9bc7d51777f42a2041b9ef5f55d5d0d8270c4e7994444283a653b3dbc"
+        },
+        "symfony/http-client": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:4ef9be0a8af777834c59a7d18c442cbb950b4e5e4d725c22250d301d1ffb7ccb"
+        },
+        "symfony/http-client-contracts": {
+            "version": "v3.7.3",
+            "hash": "tree-v2:3fba0792bd4d55c49f97b475328f8f87d3c0f761c4a533d03b7f9afea731046f"
+        },
+        "symfony/http-foundation": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:bf764fabf6cc06002006041c90c83f98bb864a892ae95da7016d48fedecba8e6"
+        },
+        "symfony/http-kernel": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:cdae12a8dedacc06329317f8bf277680d5ff971b58e312e0e556a9fb835b1c0d"
+        },
+        "symfony/mailer": {
+            "version": "v8.1.7",
+            "hash": "tree-v2:c244af88f5ea62aafaca4078dac4c0dfe4cbfd33e61f509c900789e348878b08"
+        },
+        "symfony/mailgun-mailer": {
+            "version": "v8.1.6",
+            "hash": "tree-v2:61114846c9d8f124133a5fa82faf4181c9cd0033c9a08d93a8fe395ae32ee1fc"
+        },
+        "symfony/mime": {
+            "version": "v8.1.7",
+            "hash": "tree-v2:61144bf31cc7eae710d65113289abe7a642655875fbd21e675c8dfd8f341c3d7"
+        },
+        "symfony/options-resolver": {
+            "version": "v8.1.0",
+            "hash": "tree-v2:460463358ebcddeefa642be1bbdef7cae975b10da77c231d109fb4d720275f44"
+        },
+        "symfony/polyfill-ctype": {
+            "version": "v1.37.0",
+            "hash": "tree-v2:8a05c9979125b75411bed1356ebf16439972fafc4cca1ff6baa717db25e3dfca"
+        },
+        "symfony/polyfill-deepclone": {
+            "version": "v1.43.1",
+            "hash": "tree-v2:1d7b4df244c0d794d1525fa0a36a302a57a1a36ee2c2ea80507183497ad7a5b2"
+        },
+        "symfony/polyfill-intl-grapheme": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:5e6dbd2dc74543299269b89eb6e2ba8c170b51b1697674fbfe681c256e55dd47"
+        },
+        "symfony/polyfill-intl-idn": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:c923d31d3d92c64e387245034bf7ca44284e3ec6674004efd41e7d13da99a492"
+        },
+        "symfony/polyfill-intl-normalizer": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:cd506f4802cec64c0a39b6fa45cf9e22bffc84e674442ae93b6eaf936304ec5d"
+        },
+        "symfony/polyfill-mbstring": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:1178bc6cf2eca3121b218c648dc6b60c5596ba469520be8aa5744cf105dd9e5b"
+        },
+        "symfony/polyfill-php80": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:dac9a7018f6de962c077a8a96a80deaf4da282d85250f36c90e293fde4804664"
+        },
+        "symfony/polyfill-php81": {
+            "version": "v1.38.1",
+            "hash": "tree-v2:fa626280ca82a3b621da208fe448441ec61a315e5f968fabe708d8ab0ebf83f3"
+        },
+        "symfony/polyfill-php82": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:86094440199b4300834f3ac99d90da752f973a3e9a68cfb62df8f2520f189610"
+        },
+        "symfony/polyfill-php83": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:d6cc98eac4a84a4ad1bffbf3b5ae52ce3716d8e8f8ef74b2a76172ce07545d9e"
+        },
+        "symfony/polyfill-php84": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:0e8b2fc36bad3b28730f58da447ce185e1bc0b65e905d8a08f409b8444f853d4"
+        },
+        "symfony/polyfill-php85": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:7399609adce52ef72aab96a3db35805814b486e6a46d30b2ed8e69f587eb3c8f"
+        },
+        "symfony/polyfill-php86": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:a5fb8d97652cd84ab2c06acdd10dfe2218e5244f8115b9c8dc015b1ae7b99cfc"
+        },
+        "symfony/polyfill-uuid": {
+            "version": "v1.43.0",
+            "hash": "tree-v2:d5a39f5ddaf6c4b4b53829f8cca739b82ac309b5066ac170665b010e03fe6fc1"
+        },
+        "symfony/process": {
+            "version": "v8.1.7",
+            "hash": "tree-v2:31d8b2b0059e116a2499e95ffb593c538c152eff7a94132d6ef62f912c2b8659"
+        },
+        "symfony/property-access": {
+            "version": "v8.1.4",
+            "hash": "tree-v2:5f465a4a0eb7e2e8fbe080af2bf95e4c4d3fd4fe272bdf98efc63ed5c0794073"
+        },
+        "symfony/property-info": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:08cd925cac3b082917a9c19315571388a1c66fba31fe438dae4af59238f45f55"
+        },
+        "symfony/psr-http-message-bridge": {
+            "version": "v8.1.0",
+            "hash": "tree-v2:5436ca31402054df5b2f0112afa655297032380d0db45baa946bad4253a8a324"
+        },
+        "symfony/routing": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:04d542f6b976a5c3e1fea7952e8ac8a7d488aba8853371a69c52d42b706f1e4a"
+        },
+        "symfony/serializer": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:af5d415bda361730ecfbb542dc810a7d98ac00922c9fc625e740d3e221d645ef"
+        },
+        "symfony/service-contracts": {
+            "version": "v3.7.3",
+            "hash": "tree-v2:87421779a4d0f4aae910ba4a77c7a04bfd6d385d86190a96ec8276ec1ba48987"
+        },
+        "symfony/string": {
+            "version": "v8.1.7",
+            "hash": "tree-v2:e51a49ae27601177aa109b457a6fa3c578e8df63f80845a3101095010791f66f"
+        },
+        "symfony/translation": {
+            "version": "v8.1.5",
+            "hash": "tree-v2:5ed59b86402810a7cc27e7abb649b87fe5e32e20f982a025dee49333b77c0182"
+        },
+        "symfony/translation-contracts": {
+            "version": "v3.7.1",
+            "hash": "tree-v2:74a8e3a8f0580af687b411de0e087911c348807f6e59858632fbffabeb7bf9a9"
+        },
+        "symfony/type-info": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:f5b0432361367fb8453952c9821a05fb2aadf6918fed80cb82a8b9bea4cc039c"
+        },
+        "symfony/uid": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:014cfee1d5e3821275c14c6949fd5f4f2d8011e7719014e72d17f5567acfde83"
+        },
+        "symfony/var-dumper": {
+            "version": "v8.1.7",
+            "hash": "tree-v2:87f21d869fba5d9bfb2b387767f8faa5da71078885b304fa722465bb28596caf"
+        },
+        "symfony/var-exporter": {
+            "version": "v8.1.6",
+            "hash": "tree-v2:27c6cb681580ca71fc16100271a6654d9077b2d8d3b41ccecbf63250f6ff5620"
+        },
+        "symfony/yaml": {
+            "version": "v8.1.8",
+            "hash": "tree-v2:8d990fa9be574dec0fbb19199b855c71c40515b9feebaa996d44de7c954143ee"
+        },
+        "tightenco/ziggy": {
+            "version": "v2.6.5",
+            "hash": "tree-v2:da588127c1ee75a778fd1ec72927c7a782c77b1b45c2f6bca3b2ba392de03456"
+        },
+        "tijsverkoyen/css-to-inline-styles": {
+            "version": "v2.4.0",
+            "hash": "tree-v2:ac5b86c6dee0dc8f5c5f7f98d250d378d8c65dde04156022650e4776734f7fcb"
+        },
+        "typesense/typesense-php": {
+            "version": "v6.0.0",
+            "hash": "tree-v2:e32e0218fae0c9d65c76655d7a32dfa749c5860292fc312dd810a80e83799a1d"
+        },
+        "vlucas/phpdotenv": {
+            "version": "v5.7.0",
+            "hash": "tree-v2:6c06f3ef79457956cc5468b35ba53b18504b47a0925d29278c2b195caa85bae0"
+        },
+        "voku/portable-ascii": {
+            "version": "2.1.1",
+            "hash": "tree-v2:6c1b22272d89eb3d85366cc99a0375535b76a897616d9d79bbfddc8bcded66c6"
+        },
+        "web-auth/cose-lib": {
+            "version": "4.8.2",
+            "hash": "tree-v2:de961d934f2e526f30b69334bb474ac1aa3ff77389998ea9d0f6c02ffe493936"
+        },
+        "web-auth/webauthn-lib": {
+            "version": "5.3.9",
+            "hash": "tree-v2:e0949da9b86423ae77ef6a89f893c59bf769748d6a73ef90b6b0c35ea62e8209"
+        },
+        "webmozart/assert": {
+            "version": "2.5.0",
+            "hash": "tree-v2:6a5e17ae786f8be693f150a8b7483a3a7ee71b88716a90fe2d5ac9fbd4876588"
+        },
+        "zing/laravel-scout-opensearch": {
+            "version": "3.5.1",
+            "hash": "tree-v2:e573ea812d59db66c19c57a08377d4933426c9e53b984c118027c624e687e93c"
+        }
+    },
+    "require-dev": {
+        "amphp/amp": {
+            "version": "v3.1.3",
+            "hash": "tree-v2:d3497306739d19b5afaaba19043930ea8eef2470ccd5592f03129fa374f172d7"
+        },
+        "amphp/byte-stream": {
+            "version": "v2.1.2",
+            "hash": "tree-v2:76f032d87c398e38a37a7aa8ae50496885edf16cee70178be260eefc17ada6d2"
+        },
+        "amphp/cache": {
+            "version": "v2.0.1",
+            "hash": "tree-v2:d7d30faedc5d9aaadb6cd48d296f2bcc202f5b9e9251cb749c07196398da42de"
+        },
+        "amphp/dns": {
+            "version": "v2.4.1",
+            "hash": "tree-v2:5244fcc714f0651538775d9749fb14f2d7980ec3b3f472c85724f6dd7a37efc1"
+        },
+        "amphp/hpack": {
+            "version": "v3.2.2",
+            "hash": "tree-v2:224439b904b3e3837e611183925e51859b7cbb85f80143871def0d16484578b7"
+        },
+        "amphp/http": {
+            "version": "v2.1.2",
+            "hash": "tree-v2:0c7b6dcb02552516528fc98a6ba8e92908caa010b5eb8e4471f1f12f1c9f3d0e"
+        },
+        "amphp/http-client": {
+            "version": "v5.3.6",
+            "hash": "tree-v2:5d4dd74df9cdc7b087b295b67a7c00172d8c9d2099ea5599613c9f5579c52819"
+        },
+        "amphp/http-server": {
+            "version": "v3.4.7",
+            "hash": "tree-v2:e9fc6c057116f2707d582502282ad7c7c1245de3fc40ec1f8d9baf26490fd395"
+        },
+        "amphp/parser": {
+            "version": "v1.1.1",
+            "hash": "tree-v2:323c0ca63bcacc384f97693e57a1b4d4d25e31075633c87dbf9bb52aefdaf074"
+        },
+        "amphp/pipeline": {
+            "version": "v1.2.7",
+            "hash": "tree-v2:91f9d66bbf42eb4dbf2984ea7d8ee6fe9931db442487fde46313a3f840334957"
+        },
+        "amphp/process": {
+            "version": "v2.1.0",
+            "hash": "tree-v2:9f2b957f18f84012aa2db032780bca4bdc0468c6b55fe8112fa609430c7bc021"
+        },
+        "amphp/serialization": {
+            "version": "v1.1.0",
+            "hash": "tree-v2:a4cd50472d471a9d10fcafdb712cb3efc112bb2e643814529bb6195d43acdce4"
+        },
+        "amphp/socket": {
+            "version": "v2.4.1",
+            "hash": "tree-v2:cfe7178350f2a9cacd4b6ea1e5f68ba14889162e04838b04b279cb8389dd780b"
+        },
+        "amphp/sync": {
+            "version": "v2.3.0",
+            "hash": "tree-v2:481be54c4d2517271fa742d678abfa01fc7d6d9e4ce1c5df59ccc184b51a4fa1"
+        },
+        "amphp/websocket": {
+            "version": "v2.0.4",
+            "hash": "tree-v2:2cccf30e15de80faebf3e958db38aaabea0619a65e2162c6d26b0970d0bb17db"
+        },
+        "amphp/websocket-client": {
+            "version": "v2.0.2",
+            "hash": "tree-v2:8ec4699d0c0c88cb401db507d2bc24438050f961bb7efceea2cae31b36c53483"
+        },
+        "andyabih/laravel-to-uml": {
+            "version": "1.0.3",
+            "hash": "tree-v2:61edfc912759a3ea9f934268cb2037ae8d8006bc8a53358df957853b0e4ea056"
+        },
+        "brianium/paratest": {
+            "version": "v7.26.0",
+            "hash": "tree-v2:c13ab7aff8a67f624869e680e51d8aac5a72514c68bbe5209436fb0cc169a86e"
+        },
+        "daverandom/libdns": {
+            "version": "v2.1.0",
+            "hash": "tree-v2:a4f2d4abdf003756bf9b88bb6c55c8a70d8d214c81529273974c9ddda020fe02"
+        },
+        "driftingly/rector-laravel": {
+            "version": "2.6.2",
+            "hash": "tree-v2:7ad85f8d2c4fc8ae611466f654d894413f9d066999bbede4abdccda6f230be4e"
+        },
+        "entropy/entropy": {
+            "version": "0.4.30",
+            "hash": "tree-v2:df059d0a216ac6093cf29ef00ca0d1316c66c716910a396e98625ebd4dd153bf"
+        },
+        "fidry/cpu-core-counter": {
+            "version": "1.4.1",
+            "hash": "tree-v2:187d5e8e97709597df098f058a60567f02d205ecf769583864ae461552cdae95"
+        },
+        "fruitcake/laravel-telescope-toolbar": {
+            "version": "v1.3.7",
+            "hash": "tree-v2:85ed67f6143bd4fbab48413cf215d5c0fe685573b38d373910b705c2c26540c2"
+        },
+        "hamcrest/hamcrest-php": {
+            "version": "v3.0.0",
+            "hash": "tree-v2:49f1c99167659adb6f9f9bf1aa7abca02fcd773f3c19041f7983dd50b83d85e7"
+        },
+        "iamcal/sql-parser": {
+            "version": "v0.7",
+            "hash": "tree-v2:dfed6e9a73363430e5e2f3f5dc5c2f55aea51cc86c0b7e2215c935aba5b7ca60"
+        },
+        "jean85/pretty-package-versions": {
+            "version": "2.1.1",
+            "hash": "tree-v2:5cc304e8a530449d8c745eaec902384554d1740d4e083032d5f9ce3ac1cf25e3"
+        },
+        "kelunik/certificate": {
+            "version": "v1.1.3",
+            "hash": "tree-v2:760bb76fec70d2a8530c4968b49720c08824cd8eebb27dee38370d8e71ee5855"
+        },
+        "larastan/larastan": {
+            "version": "v3.13.0",
+            "hash": "tree-v2:e12ed6ea9e2fd88a18b7242587a63fedba8fcd177f356618f18393463d156da5"
+        },
+        "laravel/agent-detector": {
+            "version": "v2.0.4",
+            "hash": "tree-v2:ea65b44cd138636e64392d975312bbaee67843c0f5b23fac42d70079f515340b"
+        },
+        "laravel/boost": {
+            "version": "v2.10.3",
+            "hash": "tree-v2:c05dc562a93761a43726eacfcd5b8cec76aacb230eb898e0d6104420ce17f0f8"
+        },
+        "laravel/doctor": {
+            "version": "v0.1.0",
+            "hash": "tree-v2:33834d757a00ed3b41705b59f689cc2b60a10b3d0a131eb5c7121c9783181457"
+        },
+        "laravel/dusk": {
+            "version": "v8.7.1",
+            "hash": "tree-v2:0be4acbe36c06b936553da5b120681457f3ec4b32a317f763a5db7fce81cb256"
+        },
+        "laravel/mcp": {
+            "version": "v1.0.1",
+            "hash": "tree-v2:9c474c4e3f7a9e35fd7d2ec2ffb24e02ac5d185328243fda4ff9cba7903dac70"
+        },
+        "laravel/pail": {
+            "version": "v1.2.7",
+            "hash": "tree-v2:6ffc8a88f56b9b5082de7e1d3c620a64fa6224f3d2ccd94c23b7b73ec903929b"
+        },
+        "laravel/pint": {
+            "version": "v1.32.1",
+            "hash": "tree-v2:6011ed0cc05d840c85dac563c64a2461bc3c09f131e7c819f75abd73c9502f64"
+        },
+        "laravel/roster": {
+            "version": "v1.0.0",
+            "hash": "tree-v2:da430a9f3d9fb06a3812b0e8a116d8265a06dce1bfde4182a1de7154ba15ad67"
+        },
+        "laravel/sail": {
+            "version": "v1.68.0",
+            "hash": "tree-v2:d107302d7fc1135388d95677dbe7cc895ed7d205b6771520bf3ee5db38879906"
+        },
+        "laravel/vet": {
+            "version": "v0.2.1",
+            "hash": "tree-v2:7c555b9f7eb265649d89769aa9b07bafc809d9e52d15ecdc3a84ee1c59fa767e"
+        },
+        "league/uri-components": {
+            "version": "7.8.1",
+            "hash": "tree-v2:a2b928f6fae0e15c66f08ae84e98f7dd8547749390ca842c83014bf1f2d68777"
+        },
+        "mockery/mockery": {
+            "version": "1.6.15",
+            "hash": "tree-v2:4bc0e2fbaea02a9469caa0f1105242dca2907278bc1fd8a3f9c6c8a2ddf920d7"
+        },
+        "myclabs/deep-copy": {
+            "version": "1.14.0",
+            "hash": "tree-v2:6f013d251808abbe250faa2a847f14d89804ba137fc7e085495311bc6ebc1822"
+        },
+        "nunomaduro/pokio": {
+            "version": "v1.0.1",
+            "hash": "tree-v2:84769b07bae8f30c5399dee2f653eee5047d28b861fc12caee9e423ec782a955"
+        },
+        "pestphp/pest": {
+            "version": "v5.3.1",
+            "hash": "tree-v2:2faa6b1288b9d900fc40877f140f794a7ed3bf6e7784b0f374a1ae92b9d5887b"
+        },
+        "pestphp/pest-plugin": {
+            "version": "v5.0.0",
+            "hash": "tree-v2:b6f2d3bb2a36415881680c5ec7d6a9beab299f6a23c0ed3e1b446b884c21e7da"
+        },
+        "pestphp/pest-plugin-agent": {
+            "version": "v5.0.0",
+            "hash": "tree-v2:4806df91843a4d3d5ed8a171834f1cec4dff2541759efec419a994957ebfb42b"
+        },
+        "pestphp/pest-plugin-arch": {
+            "version": "v5.0.0",
+            "hash": "tree-v2:de5256443ea946158e52ce0eacbb2110a90b84baf90268aaa9918a06119f91e8"
+        },
+        "pestphp/pest-plugin-browser": {
+            "version": "v5.1.2",
+            "hash": "tree-v2:96ca3b3de9056244836133f5d10c673debd4c957f5d54b0275b23fbef66714d0"
+        },
+        "pestphp/pest-plugin-drift": {
+            "version": "v5.0.0",
+            "hash": "tree-v2:eba445f759de6e1e4892909ebbc5af8af99f12b14a00bd4981030a53f16108c5"
+        },
+        "pestphp/pest-plugin-evals": {
+            "version": "v5.1.0",
+            "hash": "tree-v2:29a1ef54d7c4755f66d0b9b3bc1bea967400ef665cb19448d7869ec50df190c7"
+        },
+        "pestphp/pest-plugin-faker": {
+            "version": "v5.0.0",
+            "hash": "tree-v2:0aaf6d7ce4c42ab2ddf0c88f068df46151c836ce73df5b743c12517c1c2ee090"
+        },
+        "pestphp/pest-plugin-laravel": {
+            "version": "v5.0.1",
+            "hash": "tree-v2:00a40e7524a00b1d0f93815ac43cb32a12587a3f0757e2e579e887b3bc38d1ce"
+        },
+        "pestphp/pest-plugin-mutate": {
+            "version": "v5.0.2",
+            "hash": "tree-v2:539c2118cd2c7e19e545c3000f1d68b558c4a7bb3e468a65183e2836c8aefce7"
+        },
+        "pestphp/pest-plugin-phpstan": {
+            "version": "v5.2.2",
+            "hash": "tree-v2:5e3dd0353c1254ace192f6eda7777ea9dcf28b09c512fba58c1af12d58988cd5"
+        },
+        "pestphp/pest-plugin-profanity": {
+            "version": "v5.0.1",
+            "hash": "tree-v2:644ec7a4f217dbe2d8af55e4cf099214cc42a66cf92028ce66cb393702d4265c"
+        },
+        "pestphp/pest-plugin-rector": {
+            "version": "v5.0.6",
+            "hash": "tree-v2:185dcb944515b5af5eff4e1ecfda3e79cd9b5d44a83bb10ab31039acfc930c96"
+        },
+        "pestphp/pest-plugin-stressless": {
+            "version": "v5.0.2",
+            "hash": "tree-v2:4ad108a1c479f2be723e1afa838970ac5197eba012584e0cf61ef2f679383b70"
+        },
+        "pestphp/pest-plugin-type-coverage": {
+            "version": "v5.0.3",
+            "hash": "tree-v2:6356e7cefb441608a8ea668098d5e120343a14167aae77cf3a5da68089a406c1"
+        },
+        "phar-io/manifest": {
+            "version": "2.0.4",
+            "hash": "tree-v2:7b98d0ed9886b77df04a08280884b27c7169ba845a24c626ca7abea0d3afc1f7"
+        },
+        "phar-io/version": {
+            "version": "3.2.1",
+            "hash": "tree-v2:0409e2019377650177c2b10da803617abc85e49d5b02b8697d450c007eab42b4"
+        },
+        "php-webdriver/webdriver": {
+            "version": "1.16.0",
+            "hash": "tree-v2:8d05464b62daa2d6655bf89b068d52240efc883426697789952edcded7cb09c5"
+        },
+        "phpstan/phpstan": {
+            "version": "2.3.1",
+            "hash": "tree-v2:fba43641fc56f4a3b5eec10854a8e7f23b2ca83e839c1cf7c9cb45d89e759686"
+        },
+        "phpunit/php-code-coverage": {
+            "version": "14.4.1",
+            "hash": "tree-v2:819baa3e01c842bf4fdb83652e2f307cee6e60e312ec53dbcb44cc196724f456"
+        },
+        "phpunit/php-file-iterator": {
+            "version": "7.0.2",
+            "hash": "tree-v2:c6d33df37f204987aad9161629656a3d69bb7ddffb21463cbd31b1486b2ce798"
+        },
+        "phpunit/php-invoker": {
+            "version": "7.0.0",
+            "hash": "tree-v2:46125b19f1b91a45ee388b8a601c270c976fc5102a41f929c16aa18fc6afd163"
+        },
+        "phpunit/php-text-template": {
+            "version": "6.0.1",
+            "hash": "tree-v2:98057e7dece30f134af1d7957d1601a76c8559c7e6a25c04c14cc5d2c1f0b827"
+        },
+        "phpunit/php-timer": {
+            "version": "9.0.0",
+            "hash": "tree-v2:8eefb702abb01e63c627bc14e0d4c0c8d111f701c45d2dba2790ab3fcee24774"
+        },
+        "phpunit/phpunit": {
+            "version": "13.4.1",
+            "hash": "tree-v2:d69eb8c6a50cb1f3ed72b182dc18fa158afbcee54f7dc8f46d5c47389d7aeed4"
+        },
+        "rector/rector": {
+            "version": "2.7.0",
+            "hash": "tree-v2:e8f59d6c70f4d83c2a49a512000935fdc04f7ef278c685ae7da3cac6b36f0d91"
+        },
+        "revolt/event-loop": {
+            "version": "v1.0.9",
+            "hash": "tree-v2:0ce99bc9177402510544459689f3c8f2abae7466e27abf1eefb7da8888bc0198"
+        },
+        "sebastian/cli-parser": {
+            "version": "5.0.1",
+            "hash": "tree-v2:eb00130dfc031a44c3f8576dc5799054ac637052de931bf6710a3aa7b6a223c1"
+        },
+        "sebastian/comparator": {
+            "version": "8.4.0",
+            "hash": "tree-v2:8f3297b615559df951b0d76144ace2e008a194fdf573eea5c70233afac0f0054"
+        },
+        "sebastian/complexity": {
+            "version": "6.0.0",
+            "hash": "tree-v2:8fe8a1a61410cf1c50d6435fc09975f7f76960764176b1206ffc67f9e33f6765"
+        },
+        "sebastian/diff": {
+            "version": "9.0.1",
+            "hash": "tree-v2:a5b09660b3d898a7d715fd965a6b876bc171ce3e6ec3a68ccd7325fa05294e00"
+        },
+        "sebastian/environment": {
+            "version": "9.3.3",
+            "hash": "tree-v2:48323ca2fda694f7c75b2d5b91ed2a489ccc5fdbcb37de16a597303f2c409f2e"
+        },
+        "sebastian/exporter": {
+            "version": "8.2.1",
+            "hash": "tree-v2:3deca25c36f9da76391352902567c6cb1993dc5c938ab6c8d7ea1b5eb70ea679"
+        },
+        "sebastian/file-filter": {
+            "version": "1.0.0",
+            "hash": "tree-v2:fced488d4b39d09cfc8d795db64dfba74df948d2f5a4c848011c3a072219f475"
+        },
+        "sebastian/git-state": {
+            "version": "1.0.0",
+            "hash": "tree-v2:5ed0522e452cbd47a87e87a63edb47ad08cbe0f7cc277c36a6f3fa098bbd2380"
+        },
+        "sebastian/global-state": {
+            "version": "9.0.1",
+            "hash": "tree-v2:eada5b9608e42ddb8b1b3cf369901bd81cc25156ba4236c27e7044d8bb2343e2"
+        },
+        "sebastian/lines-of-code": {
+            "version": "5.0.2",
+            "hash": "tree-v2:9de14feb07fe8c02a0902dbc60a5bf802e7513329779511cc1b04e47556388d0"
+        },
+        "sebastian/object-enumerator": {
+            "version": "8.1.0",
+            "hash": "tree-v2:da3cb3233057128f53d4518b313f3dcb1d5a19e67a27959e2839df1ccc416822"
+        },
+        "sebastian/object-reflector": {
+            "version": "6.1.0",
+            "hash": "tree-v2:2fae58b10419a8427b2866e01dedef9302a6cdaf61b1b3141de2427f9f61b8cc"
+        },
+        "sebastian/recursion-context": {
+            "version": "8.0.1",
+            "hash": "tree-v2:4a7508f3dab73c5c0770f4b09f094898c042e9ccc05618ae3df37861b6b1776d"
+        },
+        "sebastian/type": {
+            "version": "7.0.2",
+            "hash": "tree-v2:34f982765bfdd8cdc046bf1abc8a3e92b0db408abb81538961edba1428d5cda0"
+        },
+        "sebastian/version": {
+            "version": "7.0.1",
+            "hash": "tree-v2:db02fe64cb7518cd1ca0f0049d8ebe621161a5852194f2d9cac4b7f9c2bde548"
+        },
+        "spatie/laravel-web-tinker": {
+            "version": "1.10.6",
+            "hash": "tree-v2:1a6278141dc3a7672732d40f1f0a0f5efbdfa08337de080f76901dca596962a4"
+        },
+        "staabm/side-effects-detector": {
+            "version": "1.0.5",
+            "hash": "tree-v2:26d964435c381c94abd5dbadf497d7888b5a811f0693b66aa7976a3d01c545ba"
+        },
+        "symplify/rule-doc-generator-contracts": {
+            "version": "11.2.0",
+            "hash": "tree-v2:143fc89ce64308c660e6f52de2df92429720106e1e43e1484dd93193772ed011"
+        },
+        "ta-tikoma/phpunit-architecture-test": {
+            "version": "0.8.7",
+            "hash": "tree-v2:068328d7bed81666d79d94c08e5b634b6c2f1499e8ebadf1068b4d7f19545243"
+        },
+        "theseer/tokenizer": {
+            "version": "2.0.1",
+            "hash": "tree-v2:41aaedd9e64befbc0fecc9ff7ea3ea811daa1088ea055614faa0aeef41f8744f"
+        },
+        "tomasvotruba/type-coverage": {
+            "version": "2.5.1",
+            "hash": "tree-v2:e6eca12685cfabe12b9ec7829568be31ea87b9c77d66dd1a07c18d08b254751c"
+        },
+        "xammie/mailbook": {
+            "version": "1.12.1",
+            "hash": "tree-v2:7bec52685300bbf36d9c626f4e9f79d02421f3ea47b2693e95897ab277716d1c"
+        }
+    }
+}

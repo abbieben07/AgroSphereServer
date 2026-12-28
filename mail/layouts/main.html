@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml">
+
+    <head>
+        <meta charset="{{ page.charset || 'utf8' }}">
+        <meta name="x-apple-disable-message-reformatting" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no" />
+
+        <!--[if mso]>
+			<noscript>
+				<xml>
+					<o:OfficeDocumentSettings xmlns:o="urn:schemas-microsoft-com:office:office">
+						<o:PixelsPerInch>96</o:PixelsPerInch>
+					</o:OfficeDocumentSettings>
+				</xml>
+			</noscript>
+			<style>
+				td,
+				th,
+				div,
+				p,
+				a,
+				h1,
+				h2,
+				h3,
+				h4,
+				h5,
+				h6 {
+					font-family: 'Segoe UI', sans-serif;
+					mso-line-height-rule: exactly;
+				}
+				.mso-break-all {
+					word-break: break-all;
+				}
+			</style>
+		<![endif]-->
+        <if condition="page.title">
+            <title>{{ page.title }}</title>
+        </if>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" media="screen" />
+        <style>
+            /* Tailwind utilities for email clients with limited support */
+            .hover-bg-indigo-700:hover {
+                background-color: #4338ca !important;
+            }
+
+            .hover-text-gray-950:hover {
+                color: #030712 !important;
+            }
+
+            .hover-no-underline:hover {
+                text-decoration: none !important;
+            }
+
+            /* Responsive utilities for small screens */
+            @media (max-width: 599px) {
+                .sm-ml-0 {
+                    margin-left: 0 !important;
+                }
+
+                .sm-mr-6 {
+                    margin-right: 24px !important;
+                }
+
+                .sm-table {
+                    display: table !important;
+                }
+
+                .sm-p-24px_0_0 {
+                    padding: 24px 0 0 !important;
+                }
+
+                .sm-float-none {
+                    float: none !important;
+                }
+
+                .sm-block {
+                    display: block !important;
+                }
+
+                .sm-w-full {
+                    width: 100% !important;
+                }
+
+                .sm-text-left {
+                    text-align: left !important;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="mail/css/tailwind.css" inline>
+        <stack name="head" />
+    </head>
+
+    <body class="m-0 p-0 w-full break-words antialiased bg-slate-100">
+        <div role="article" aria-roledescription="email" aria-label="Untitled Layout" lang="en" class="font-sans">
+            <yield />
+        </div>
+    </body>
+
+</html>

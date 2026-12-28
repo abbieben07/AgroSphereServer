@@ -1,0 +1,221 @@
+@use 'sass:color';
+
+// =========================================================
+// Bootstrap Color Scheme — GHGR Environmental Framework
+// Climate Intelligence + Environmental Compliance System
+// =========================================================
+
+// ──────────────────────────────────────────────────────────
+// Base Colors
+// ──────────────────────────────────────────────────────────
+
+$white: #ffffff; // Pure UI white (cards, surfaces, contrast)
+$grey: #f7faf7; // Soft eco dashboard background
+$black: #000000; // Absolute contrast (rare use only)
+
+// ──────────────────────────────────────────────────────────
+// Neutral System
+// ──────────────────────────────────────────────────────────
+
+$light: #f7faf7; // Soft eco dashboard background
+$dark: #0b1d13; // Deep forest surface (dark mode base)
+$neutral: #475569; // Slate neutral (body text, icons, borders)
+
+// ──────────────────────────────────────────────────────────
+// Core Brand Colors
+// ──────────────────────────────────────────────────────────
+
+$primary: #15803d; // Eco authority green (main brand/actions)
+$secondary: #667085; // Cool slate support tone (secondary surfaces, muted UI)
+$tertiary: #1e5a7a; // Deep blue support tone (analytics, data UI)
+
+// Bootstrap semantic colors
+
+$success: #2f7d57; // Verified compliance green
+$info: #0f7ca8; // Climate info blue (reports, dashboards)
+$warning: #c98a18; // Environmental caution amber
+$danger: #c2410c; // Emission red (critical alerts)
+
+// ──────────────────────────────────────────────────────────
+// Eco Accent Palette (Environmental Intelligence Layer)
+// ──────────────────────────────────────────────────────────
+
+$accent-1: #065f46; // Rainforest green (carbon sinks)
+$accent-2: #14532d; // Dense forest (carbon capture)
+$accent-3: #4ade80; // Renewable energy green (clean energy)
+$accent-4: #84cc16; // Biodiversity lime (ecosystem health)
+$accent-5: #ecfccb; // Soft eco background (UI panels)
+$accent-6: #7c5e3c; // Soil brown (land use, agriculture)
+$accent-7: #fb923c; // Methane orange (fuel/emissions)
+$accent-8: #06b6d4; // Clean air cyan (air quality)
+$accent-9: #64748b; // Industrial slate (heavy sectors)
+$accent-10: #f0f8ff; // Ultra-light UI background
+$accent-11: #164e63; // Climate teal (analytics layer)
+$accent-12: #a3e635; // Growth lime (progress indicators)
+$accent-13: #ea580c; // Critical emission alert (high risk)
+$accent-14: #0891b2; // Atmospheric cyan (sensor data)
+$accent-15: #dbe9fb; // Soft climate blue (secondary panels)
+
+// ──────────────────────────────────────────────────────────
+// Registry Domain Colors (GHG Tracking System)
+// ──────────────────────────────────────────────────────────
+
+$carbon: #1b4332; // Carbon accounting (CO₂ tracking)
+$methane: #f97316; // Methane emissions (oil & gas leaks)
+$nitrous: #7c3aed; // Nitrous oxide (fertilizer emissions)
+$climate-blue: #0369a1; // Climate intelligence system
+$compliance: #15803d; // Regulatory compliance status
+$audit: #0f766e; // Audit workflows & verification
+$registry: #1e3a8a; // Government registry system
+$emission: #b91c1c; // Emission violations (critical)
+$offset: #65a30d; // Carbon offset projects
+$renewable: #16a34a; // Renewable energy systems
+$industrial: #374151; // Industrial emitters
+$transport: #2563eb; // Transport emissions
+$agriculture: #65a30d; // Agriculture emissions
+$energy: #f59e0b; // Energy production systems
+$water: #0891b2; // Water/environment monitoring
+
+// ──────────────────────────────────────────────────────────
+// Derived State Colors
+// ──────────────────────────────────────────────────────────
+
+$primary-dark: color.adjust($primary, $lightness: -12%); // Hover state
+$primary-darker: color.adjust($primary, $lightness: -22%); // Active state
+$primary-faint: color.adjust($primary, $lightness: 12%);
+
+// ──────────────────────────────────────────────────────────
+// Bootstrap Theme Colors Map (EXTENDED)
+// ──────────────────────────────────────────────────────────
+
+$theme-colors: (
+    // Core system
+    'primary': $primary,
+    'secondary': $secondary,
+    'tertiary': $tertiary,
+
+    'primary-dark': $primary-dark,
+    'primary-darker': $primary-darker,
+    'primary-faint': $primary-faint,
+
+    'success': $success,
+    'info': $info,
+    'warning': $warning,
+    'danger': $danger,
+
+    'light': $light,
+    'dark': $dark,
+    'neutral': $neutral,
+    'white': $white,
+    'grey': $grey,
+    'black': $black,
+
+    // ─────────────────────────────────────────────
+    // ECO ACCENTS (FULLY ENABLED)
+    // ─────────────────────────────────────────────
+    'accent-1': $accent-1,
+    'accent-2': $accent-2,
+    'accent-3': $accent-3,
+    'accent-4': $accent-4,
+    'accent-5': $accent-5,
+    'accent-6': $accent-6,
+    'accent-7': $accent-7,
+    'accent-8': $accent-8,
+    'accent-9': $accent-9,
+    'accent-10': $accent-10,
+    'accent-11': $accent-11,
+    'accent-12': $accent-12,
+    'accent-13': $accent-13,
+    'accent-14': $accent-14,
+    'accent-15': $accent-15,
+
+    // ─────────────────────────────────────────────
+    // DOMAIN REGISTRY COLORS
+    // ─────────────────────────────────────────────
+    'carbon': $carbon,
+    'methane': $methane,
+    'nitrous': $nitrous,
+    'climate-blue': $climate-blue,
+    'compliance': $compliance,
+    'audit': $audit,
+    'registry': $registry,
+    'emission': $emission,
+    'offset': $offset,
+    'renewable': $renewable,
+    'industrial': $industrial,
+    'transport': $transport,
+    'agriculture': $agriculture,
+    'energy': $energy,
+    'water': $water) !default;
+
+// ──────────────────────────────────────────────────────────
+// Font Scale (Bootstrap Extended)
+// ──────────────────────────────────────────────────────────
+
+$font-sizes: (
+    1: 2.5rem,
+    // Display / Hero
+    2: 2rem,
+    // Page titles
+    3: 1.75rem,
+    4: 1.5rem,
+    5: 1.25rem,
+    6: 1rem,
+    // Body text
+    7: 0.75rem,
+    8: 0.5rem,
+);
+
+// ──────────────────────────────────────────────────────────
+// Runtime CSS Variables
+// ──────────────────────────────────────────────────────────
+
+:root {
+    --bs-primary-dark: #{$primary-dark};
+    --bs-primary-darker: #{$primary-darker};
+    --bs-primary-faint: #{$primary-faint};
+
+    // Accents exposed as CSS variables
+    --bs-accent-1: #{$accent-1};
+    --bs-accent-2: #{$accent-2};
+    --bs-accent-3: #{$accent-3};
+    --bs-accent-4: #{$accent-4};
+    --bs-accent-5: #{$accent-5};
+    --bs-accent-6: #{$accent-6};
+    --bs-accent-7: #{$accent-7};
+    --bs-accent-8: #{$accent-8};
+    --bs-accent-9: #{$accent-9};
+    --bs-accent-10: #{$accent-10};
+    --bs-accent-11: #{$accent-11};
+    --bs-accent-12: #{$accent-12};
+    --bs-accent-13: #{$accent-13};
+    --bs-accent-14: #{$accent-14};
+    --bs-accent-15: #{$accent-15};
+
+    // Domain colors
+    --bs-carbon: #{$carbon};
+    --bs-methane: #{$methane};
+    --bs-nitrous: #{$nitrous};
+    --bs-climate-blue: #{$climate-blue};
+    --bs-compliance: #{$compliance};
+    --bs-audit: #{$audit};
+    --bs-registry: #{$registry};
+    --bs-emission: #{$emission};
+    --bs-offset: #{$offset};
+    --bs-renewable: #{$renewable};
+    --bs-industrial: #{$industrial};
+    --bs-transport: #{$transport};
+    --bs-agriculture: #{$agriculture};
+    --bs-energy: #{$energy};
+    --bs-water: #{$water};
+}
+
+// Font Family
+$font-family-sans-serif: 'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;

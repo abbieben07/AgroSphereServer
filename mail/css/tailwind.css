@@ -1,0 +1,41 @@
+@tailwind components;
+@tailwind utilities;
+
+
+.table {
+    @apply w-full text-left border-separate border border-gray-400 border-solid table-auto my-5;
+    width: 100%;
+    max-width: 100%;
+}
+
+.table tbody tr{
+    @apply odd:bg-gray-50;
+}
+
+.table th, .table td {
+    @apply border border-gray-300 border-solid p-3;
+    word-break: break-word;
+    max-width: 0;
+}
+
+.table td:first-child {
+    @apply font-semibold text-gray-900;
+}
+
+.table td:last-child {
+    @apply break-words;
+    text-overflow: unset;
+    white-space: normal;
+}
+
+.table td{
+    @apply text-gray-700;
+}
+
+.table thead td{
+    @apply bg-white;
+}
+
+.table th {
+    @apply text-left text-gray-900;
+}

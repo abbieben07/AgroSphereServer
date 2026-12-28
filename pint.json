@@ -1,0 +1,22 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "single_quote": false,
+        "braces_position": {
+            "anonymous_classes_opening_brace": "next_line_unless_newline_at_signature_end",
+            "anonymous_functions_opening_brace": "same_line",
+            "classes_opening_brace": "next_line_unless_newline_at_signature_end",
+            "functions_opening_brace": "next_line_unless_newline_at_signature_end",
+            "allow_single_line_anonymous_functions": true
+        },
+        "binary_operator_spaces": {
+            "operators": {
+                "=": "align",
+                "=>": "align"
+            }
+        },
+        "concat_space": {
+            "spacing": "one"
+        }
+    }
+}

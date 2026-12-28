@@ -1,0 +1,11 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Traits\EnumTrait;
+
+enum {{ class }}
+{
+    use EnumTrait;
+    //
+}

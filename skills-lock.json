@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "skills": {
+    "chunk": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/chunk/skills/chunk/SKILL.md",
+      "computedHash": "44267bf2712e6ecefc21da4eb0c2aa0598db6265acca679ec70b50740db0cf24"
+    },
+    "chunk-review": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/chunk/skills/chunk-review/SKILL.md",
+      "computedHash": "57e21e004054cbc0440c108bb05c056cc1b8c45df99649d41c7c38433d695dd0"
+    },
+    "chunk-sidecar": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/chunk/skills/chunk-sidecar/SKILL.md",
+      "computedHash": "48d5e23332537a6ca05cdece42c595d05e7b3d9cca4378efeefd791e670d9ba3"
+    },
+    "chunk-sidecar-setup": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/chunk/skills/chunk-sidecar-setup/SKILL.md",
+      "computedHash": "3210e01bc0e549c7ba1322cee577ce10f599fc0e994a0fdc321840fc97c27d30"
+    },
+    "chunk-testing-gaps": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/chunk/skills/chunk-testing-gaps/SKILL.md",
+      "computedHash": "29e9f4ca026eb53cbc6b1e6318420d933b124ce79672f152350bb66c9d214d56"
+    },
+    "circleci-builds": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/builds/SKILL.md",
+      "computedHash": "6b79c1b8edbc3726ff74007bab4361f16309a3cf3e1b487614e86c6a0c7b3319"
+    },
+    "circleci-cli": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/cli/SKILL.md",
+      "computedHash": "7703abfef6a2939fa76e8c20a509ffa782255827a8bac4ecdb3db6087df0e034"
+    },
+    "circleci-config": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/config/SKILL.md",
+      "computedHash": "3662ac764db0f23e633dd45d6a2c2aad58c2bc4332ee19da13993ad6156c7ea2"
+    },
+    "circleci-deploy-setup": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/deploy-setup/SKILL.md",
+      "computedHash": "138a90e6c09b7473152274dad9f54c0a0ceab70d343ccb978c04848818cde4d4"
+    },
+    "circleci-smarter-testing-debugging": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/smarter-testing-debugging/SKILL.md",
+      "computedHash": "7d2adcb6e158944b57bf02358518e9c4e5bec8ae4c5d42c2bcb444af2ea5127e"
+    },
+    "circleci-smarter-testing-onboarding": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/smarter-testing-onboarding/SKILL.md",
+      "computedHash": "855354ec1183928bcc36899bd0017012c2f34670451dcb0bf92dab175330841b"
+    },
+    "debug-ci-failures": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/debug-ci-failures/SKILL.md",
+      "computedHash": "1bdd3f8e4460a8cedc3370d062591edbd4180e29625b51830bb5877aa8bbf671"
+    },
+    "laravel-best-practices": {
+      "source": "laravel/boost",
+      "sourceType": "github",
+      "skillPath": ".ai/laravel/skill/laravel-best-practices/SKILL.md",
+      "computedHash": "34991fb552d41fd9a8258be16775c286820aa33b2c84b12b2888dd7b20afd17a"
+    },
+    "maizzle": {
+      "source": "maizzle/framework",
+      "sourceType": "github",
+      "skillPath": "skills/maizzle/SKILL.md",
+      "computedHash": "34d2ba1c4189c28a1e0749b6b75a294cd7c1ce94a886dcdf50f3698e5c982ec7"
+    },
+    "onboarding": {
+      "source": "CircleCI-Public/skills",
+      "sourceType": "github",
+      "skillPath": "plugins/circleci/skills/onboard/SKILL.md",
+      "computedHash": "ac9875655836c860117f1f06da5860e251984003a3357b17772e5f0b3c7ee9dc"
+    },
+    "pest-testing": {
+      "source": "spatie/freek.dev",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/pest-testing/SKILL.md",
+      "computedHash": "16b9ee01b7eb3f527cd0c1cb3ec4ea22099211f6529534ba7b8b646cfec38d5b"
+    },
+    "vue-best-practices": {
+      "source": "vuejs-ai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/vue-best-practices/SKILL.md",
+      "computedHash": "3df585ad31aec78fe55c56c1411262737e6b231677a3153dec512a882fde80cd"
+    },
+    "vue-debug-guides": {
+      "source": "vuejs-ai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/vue-debug-guides/SKILL.md",
+      "computedHash": "fa7b31c32a6717ae47cd2ea208773e27536225ad053a564effe656bf927fe9ef"
+    },
+    "vue-options-api-best-practices": {
+      "source": "vuejs-ai/skills",
+      "sourceType": "github",
+      "skillPath": "skills/vue-options-api-best-practices/SKILL.md",
+      "computedHash": "b35263a402e34a93e089cdf6d2e714d2dc1670a1f834ce67215552c4a70a864c"
+    }
+  }
+}
