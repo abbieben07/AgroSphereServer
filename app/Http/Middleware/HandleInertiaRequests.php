@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use Diglactic\Breadcrumbs\Breadcrumbs;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -36,11 +37,16 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         return array_merge(parent::share($request), [
-            "flash.message" => fn () => $request->session()->get("message"),
-            "auth.user"     => fn () => $request->user()?->toResource(),
+            "flash" => [
+                "message"    => fn () => $request->session()->get("message"),
+                "type"       => fn () => $request->session()->get("type"),
+                "action"     => fn () => $request->session()->get("action"),
+                "label"      => fn () => $request->session()->get("label"),
+            ],
+            "auth.user"     => fn () => $request->user()?->toResource() ?: null,
             "url"           => fn () => $request->session()->get("url"),
             "csrf_token"    => fn () => csrf_token(),
-            "breadcrumbs"   => [],
+            "breadcrumbs"   => fn () => Breadcrumbs::generate(),
         ]);
     }
 }

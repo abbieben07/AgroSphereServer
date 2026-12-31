@@ -29,7 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->redirectUsersTo("/profile");
+        $middleware->statefulApi();
+        $middleware->redirectUsersTo("/");
         $middleware->trimStrings(except: ['summary.ops.*.insert']);
 
         $middleware->web(append: [
@@ -46,15 +47,13 @@ return Application::configure(basePath: dirname(__DIR__))
             ->preventRequestForgery([
                 '/webhook/*',
                 '/password/setup/*',
-                '/sanctum/csrf-cookie',
-                '/api/*',
             ])
             ->alias([
                 'verified'       => EnsureEmailIsVerified::class,
-                'setup'          => EnsureTeamHasSetup::class,
-                'activated'      => EnsureTeamHasActivated::class,
+                // 'setup'          => EnsureTeamHasSetup::class,
+                // 'activated'      => EnsureTeamHasActivated::class,
                 'suspension'     => EnsureSuspension::class,
-                'subscribed'     => EnsureTeamHasSubscribed::class,
+                // 'subscribed'     => EnsureTeamHasSubscribed::class,
                 'password.setup' => EnsurePasswordSetup::class,
                 'recaptcha'      => EnsureRecaptcha::class,
                 'security'       => EnsureSecurity::class,
@@ -62,9 +61,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->shouldRenderJsonWhen(fn (Request $request, Throwable $exception): bool => $request->is("api/*") || $request->expectsJson());
         $exceptions->dontFlash(["code", "gid", "address", "organization", "password", "password_confirmation", "current_password"]);
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
-            if (! app()->environment(['local'])) {
+            if (! $request->is("api/*") && ! app()->environment(['local'])) {
                 if (in_array($response->getStatusCode(), [500, 404, 403]) && ! $request->expectsJson() && ! $response->isRedirection()) {
                     return inertia('Error', [
                         'status' => $response->getStatusCode(),

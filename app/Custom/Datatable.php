@@ -3,120 +3,134 @@
 namespace App\Custom;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class Datatable
 {
-    public static function toDatatable(Request $request, Builder $model, $attribute, $where) : JsonResponse
+    public static function toDatatable(Request $request, Builder $model, array $with): mixed
     {
-        //$order     = data_get($request, "order.0.dir");
-        $search    = data_get($request, "search.value");
-        $offset    = data_get($request, "start");
-        $number    = data_get($request, "length");
-        $orderable = data_get($request, "orderable");
-        //$filter    = data_get($request, "filter");
-        $trashed = data_get($request, "trash", "false") === "true";
-        $type    = data_get($request, "type");
-        $filters = data_get($request, "searchBuilder");
-        $scope   = data_get($request, "scope");
+        // $search    = data_get($request, "search.value");
+        // $offset    = data_get($request, "start");
+        // $number    = data_get($request, "length");
+        // $orderable = data_get($request, "orderable");
+        // $trashed   = data_get($request, "trash", "false") === "true";
+        // $filters   = data_get($request, "searchBuilder");
+        // $scope     = data_get($request, "scope");
 
-        $total = $model->getModel()->count();
+        $search    = $request->input("search.value");
+        $offset    = (int) ($request->input("start") ?? 0);
+        $number    = (int) ($request->input("length") ?? 10);
+        $orderable = $request->input("orderable");
+        $trashed   = $request->input("trash", "false") === "true";
+        $filters   = $request->input("searchBuilder");
+        $scope     = $request->input("scope") ?? "all";
 
-        $model->when($model->hasNamedScope("ofStatus"), fn () => $model->ofStatus($scope))
-            ->when($search, fn () => $model->whereIn("id", $model->search($search)->keys()->toArray()))
-            ->when($trashed, fn () => $model->onlyTrashed())
-            ->when($orderable, function ($query, $orderable) use ($model, $request) {
-                $orders = data_get($request, "order", []);
-                foreach ($orders as $order) {
-                    $dir    = data_get($order, "dir");
-                    $column = data_get($order, "column");
-                    $name   = data_get($request, "columns.{$column}.name");
-                    if (in_array($name, $model->columns())) {
-                        $model->orderby($name, $dir);
+        $total = $model->count();
+
+        $scopable   = $model->hasNamedScope("ofStatus") and $scope !== "all";
+        $searchable = (bool) $search;
+        $trashable  = (bool) $trashed;
+        // $filterable = $scopable or $searchable or $trashable or !!$filters;
+
+        $model->when($scopable,
+            fn (Builder $query) => $query->ofStatus($scope)
+        )
+            ->when($searchable,
+                function (Builder $query) use ($model, $search): void {
+                    if (is_callable([$model->getModel(), "search"])) {
+                        $query->whereIn("id", $model->search($search)->keys()->toArray());
+
+                        return;
+                    }
+
+                    $query->whereKey($search);
+                }
+            )
+            ->when($trashable,
+                fn (Builder $query) => $query->onlyTrashed()
+            )
+            ->when($orderable,
+                function (Builder $query) use ($model, $request) {
+                    $orders = data_get($request, "order", []);
+                    foreach ($orders as $order) {
+                        $dir    = data_get($order, "dir");
+                        $column = data_get($order, "column");
+                        $name   = data_get($request, "columns.{$column}.name");
+                        // $columnToCheck = Str::afterLast($name, ".");
+
+                        if (in_array($name, $model->columns())) {
+                            // Qualify the column with the model"s table to avoid ambiguity in joins
+                            $qualifiedName = "{$model->getModel()->getTable()}.{$name}";
+                            $query->orderby($qualifiedName, $dir);
+                        }
                     }
                 }
-            })
-            ->when($filters, function ($query, $filters) use ($model) {
-                foreach ($filters["criteria"] as $filter) {
-                    switch ($filters["logic"]) {
-                        case "AND":
-                            $query->where($filter["origData"], $filter["condition"], $filter["value1"]);
-                            break;
-                        case "OR":
-                            $query->orWhere($filter["origData"], $filter["condition"], $filter["value1"]);
-                            break;
+            )
+            ->when($filters,
+                function (Builder $query, $filters) {
+                    foreach ($filters["criteria"] as $filter) {
+                        switch ($filters["logic"]) {
+                            case "AND":
+                                $query->where($filter["origData"], $filter["condition"], $filter["value1"]);
+                                break;
+                            case "OR":
+                                $query->orWhere($filter["origData"], $filter["condition"], $filter["value1"]);
+                                break;
+                        }
                     }
                 }
-            });
+            );
 
-        // $categories = [];
-        // if ($type) {
-        //     if (array_key_exists($type, $model->attributes())) {
-        //         $categories = $model->get()
-        //             ->map(fn ($item) => [ "title" => data_get($item->toArray(), $type), "id" => data_get($item->toArray(), $type) ])
-        //             ->unique("id")
-        //             ->values()
-        //             ->toArray();
-        //     } else {
-        //         $categories = $model->get()
-        //             ->load($type)
-        //             ->map(fn ($item) => [ "title" => data_get($item->toArray(), "{$type}.label"), "id" => data_get($item->toArray(), "{$type}.id") ])
-        //             ->unique("id")
-        //             ->values()
-        //             ->toArray();
-        //     }
-        // }
-        // if (isset($filter["type"]) && isset($filter["value"])) {
-        //     $model->whereHas(data_get($filter, "type"), fn (Model $query) => $query->whereId(data_get($filter, "value")));
-        // }
+        $filtered = ($scopable or $searchable or $trashable or $orderable or $filters) ? $model->count() : $total;
 
+        $attributes = collect(data_get($request, "columns.*.data"))
+            ->filter(fn ($attribute): bool => is_string($attribute) && $attribute !== "")
+            ->values();
 
+        $relations = $attributes->filter(fn (string $attribute): bool => str_contains($attribute, "."))
+            ->map(fn ($attribute) => self::resolveRelationPath($model, $attribute))
+            ->filter()
+            ->unique()
+            ->values()
+            ->filter(fn ($relation) => ! str_contains($relation, "*"))
+            ->toArray();
 
-        // if (! empty($where)) {
-        //     foreach ($where as $column => $value) {
-        //         $model->where($column, $value);
-        //     }
-        // }
+        $attributes->push("id", "slug", "url", "model", "deleted_at");
 
-        $filtered = $model->count();
-
-        $attributes = data_get($request, "columns.*.data");
-        array_push($attributes, "id", "model", "trashed_");
-
-        $data = $model->take($number)->skip($offset)->get();
-
-        if (isset($attributes)) {
-            $objects = $data;
-            $data    = [];
-
-            foreach ($objects as $key => $object) {
-                foreach ($attributes as $attribute) {
-                    $info = "";
-                    if (Str::endsWith($attribute, "_")) {
-                        $method = Str::remove("_", $attribute);
-                        $info   = $object->$method();
-                    } else {
-                        $info = data_get($object, $attribute);
-                    }
-                    data_set($data[$key], $attribute, $info);
-                }
-            }
-        }
+        $data       = $model->with($relations)->take($number)->skip($offset)->get();
+        $attributes = $attributes->diff($relations)->merge($with);
+        $data->transform(fn (object $item) => self::pick($item, $attributes));
 
         $response = [
             "draw"            => $request->draw,
             "data"            => $data,
             "recordsFiltered" => $filtered,
             "recordsTotal"    => $total,
-            //"categories"      => $categories
+            // "categories"      => $categories
         ];
 
         return response()->json($response);
     }
 
-    public static function toEditor(Request $request, object $model, $action) : ?JsonResponse
+    private static function pick(Model $model, Collection $attributes): Collection
+    {
+        return collect($attributes->reduce(function (array $carry, string $attr) use ($model): array {
+            str_contains($attr, ".*")
+                ? collect((array) data_get($model, $attr))->each(function ($v, $i) use ($attr, &$carry): void {
+                    data_set($carry, str_replace("*", $i, $attr), $v);
+                })
+                : data_set($carry, $attr, data_get($model, $attr));
+
+            return $carry;
+        }, []));
+    }
+
+    public static function toEditor(Request $request, object $model, $action): ?JsonResponse
     {
         $result = [];
         if (data_get($request, "action") == "remove") {
@@ -131,13 +145,13 @@ class Datatable
                 $object = $model->find($key);
                 if (property_exists($object, $action)) {
                     foreach ($row as $index => $data) {
-                        return $object->{$index}; //= $data;
+                        return $object->{$index}; // set value
                     }
                     $object->save();
                 }
                 $result[] = $object->id;
             }
-        } else if ($request->method() == "DELETE") {
+        } elseif ($request->method() == "DELETE") {
             self::delete($model, $request->id, $result, $request->force == "true");
         } else {
             return null;
@@ -145,7 +159,6 @@ class Datatable
 
         return response()->json($result);
     }
-
 
     public static function delete(object $model, int|string $key, array &$result, bool $force = false)
     {
@@ -168,4 +181,36 @@ class Datatable
         }
     }
 
+    private static function resolveRelationPath(Builder $model, string $attribute): ?string
+    {
+        $candidates = [Str::before($attribute, ".")];
+
+        foreach (array_unique($candidates) as $candidate) {
+            if (self::validateRelationPath($model, $candidate)) {
+                return $candidate;
+            }
+        }
+
+        return null;
+    }
+
+    private static function validateRelationPath(Builder $model, string $relation): bool
+    {
+        $relatedModel = $model->getModel();
+
+        foreach (explode(".", $relation) as $segment) {
+            if (! method_exists($relatedModel, $segment) || ! is_callable([$relatedModel, $segment])) {
+                return false;
+            }
+
+            $relationInstance = $relatedModel->{$segment}();
+            if (! $relationInstance instanceof Relation) {
+                return false;
+            }
+
+            $relatedModel = $relationInstance->getRelated();
+        }
+
+        return true;
+    }
 }

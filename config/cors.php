@@ -15,26 +15,22 @@ return [
     |
     */
 
-    "paths"                    => [ "api/*", "sanctum/csrf-cookie" ],
+    "paths"                    => ["api/*", "sanctum/csrf-cookie"],
 
-    "allowed_methods"          => [ "*" ],
+    "allowed_methods"          => ["*"],
 
     "allowed_origins"          => [
+        env("WEB_APP_URL"),
         env("APP_URL", "http://127.0.0.1:8000"),
-        "http://127.0.0.1",
-        "http://localhost",
     ],
 
-    "allowed_origins_patterns" => [
-        '#^http://127\.0\.0\.1:\d+$#',
-        '#^http://localhost:\d+$#',
-    ],
+    "allowed_origins_patterns" => [],
 
-    "allowed_headers"          => [ "*" ],
+    "allowed_headers"          => ["*"],
 
     "exposed_headers"          => [],
 
-    "max_age"                  => 0,
+    "max_age"                  => 3600,
 
     "supports_credentials"     => true,
 

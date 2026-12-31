@@ -34,6 +34,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         Route::model("user", User::class);
+
     }
 
     public function register()

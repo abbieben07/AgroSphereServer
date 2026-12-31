@@ -15,6 +15,9 @@ class OrganizationResource extends JsonResource
             "id"      => $this->id,
             "title"   => $this->title,
             "cac"     => $this->cac,
+            "email"   => $this->email,
+            "phone"   => $this->phone,
+            "website" => $this->website,
             "address" => $this->whenLoaded("address", fn () => $this->address->toResource()),
         ];
     }

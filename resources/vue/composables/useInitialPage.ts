@@ -1,4 +1,4 @@
-import User from '@/models/User'
+import Admin from '@/models/Admin'
 
 export default function useInitialPage(): Page {
     const el = document.querySelector('script[data-page="app"]')
@@ -29,7 +29,7 @@ interface SharedPageProps {
         type: "success" | "error" | "info" | "warning"
     }
     auth?: {
-        user: User | null
+        user: Admin | null
     }
     url: {
         current: string

@@ -7,5 +7,5 @@ use Illuminate\Container\Attributes\CurrentUser;
 
 class Service
 {
-    public function __construct(#[CurrentUser] public ?User $user = null) {}
+    public function __construct(#[CurrentUser("sanctum")] public ?User $user = null) {}
 }

@@ -2,7 +2,8 @@
 
 namespace App\Providers;
 
-use App\Enums\User\Role;
+use App\Enums\Admin\Role;
+use App\Models\Admin;
 use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
@@ -15,9 +16,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::define("viewPulse", fn (?User $user) => $user?->hasRole(Role::ADMIN) or $this->app->environment("local"));
-        Gate::define("viewWebTinker", fn (?User $user) => $user?->hasRole(Role::ADMIN) or $this->app->environment("local"));
+        Gate::define("viewPulse", fn (Admin|User|null $user): bool => ($user instanceof Admin && $user->hasRole(Role::ADMIN)) || $this->app->environment("local"));
+        Gate::define("viewWebTinker", fn (Admin|User|null $user): bool => ($user instanceof Admin && $user->hasRole(Role::ADMIN)) || $this->app->environment("local"));
 
-        Gate::before(fn (User $user): ?bool => $user->hasRole(Role::ADMIN) ? true : null);
+        Gate::before(fn (Admin|User $user): ?bool => $user instanceof Admin && $user->hasRole(Role::ADMIN) ? true : null);
     }
 }

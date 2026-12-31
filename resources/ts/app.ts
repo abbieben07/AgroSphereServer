@@ -7,7 +7,7 @@ import { Ziggy } from '@/js/ziggy'
 import axios from '@/vue/utils/axios'
 import { createInertiaApp, router } from '@inertiajs/vue3'
 //import Emittery from 'emittery'
-import User from '@/models/User'
+import Admin from '@/models/Admin'
 import variables from '@/scss/variables.module.scss'
 import useInitialPage from '@/vue/composables/useInitialPage'
 import { useToast } from '@/vue/composables/useToast'
@@ -63,7 +63,7 @@ createInertiaApp({
     title: (title) => `${title} | ${import.meta.env.VITE_APP_NAME || 'AgroSphere'}`,
     resolve: resolvePage,
     withApp(app) {
-        const user = useInitialPage().props?.auth?.user as User | null
+        const user = useInitialPage().props?.auth?.user as Admin | null
         const ziggyConfig = {
             ...Ziggy,
             url: typeof window !== 'undefined' ? window.location.origin : Ziggy.url,

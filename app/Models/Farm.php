@@ -2,85 +2,67 @@
 
 namespace App\Models;
 
-use App\Enums\FarmStatus;
+use App\Casts\GeoPolygonCast;
+use App\Traits\BaseModel;
 use App\Traits\HasAddress;
-use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use App\Traits\HasSlugs;
+use Database\Factories\FarmFactory;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
+/**
+ * @property string $title
+ * @property-read array $location
+ * @property-read Area $area
+ * @property-read Collection<int, Plot> $plots
+ * @property-read Collection<int, Crop> $crops
+ * @property-read Collection<int, Cultivation> $cultivations
+ */
 class Farm extends Model
 {
+    use BaseModel;
     use HasAddress;
-    use HasUlids;
 
-    protected $fillable = [
-        "name",
-        "type_code",
-        "state_code",
-        "area_code",
-        "declared_area_ha",
-        "entered_area",
-        "entered_unit",
-        "lat",
-        "lon",
-        "accuracy_m",
-        "status",
-    ];
+    /** @use HasFactory<FarmFactory> */
+    use HasFactory;
 
-    protected $attributes = [
-        "status"  => "active",
-        "version" => 1,
+    use HasSlugs;
+
+    protected $guarded = [
+        "created_at",
+        "updated_at",
+        "deleted_at",
     ];
 
     protected function casts(): array
     {
         return [
-            "declared_area_ha" => "decimal:8",
-            "entered_area"     => "decimal:8",
-            "lat"              => "decimal:7",
-            "lon"              => "decimal:7",
-            "accuracy_m"       => "decimal:8",
-            "status"           => FarmStatus::class,
-            "version"          => "integer",
+            "location" => GeoPolygonCast::class . ":location",
         ];
     }
 
-    public function user(): BelongsTo
+    public function plots(): HasMany
     {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(Plot::class);
     }
 
-    public function individual(): BelongsTo
+    public function cultivations(): HasManyThrough
     {
-        return $this->belongsTo(Individual::class, "user_id");
-    }
-
-    public function organization(): BelongsTo
-    {
-        return $this->belongsTo(Organization::class);
-    }
-
-    public function owner(): Attribute
-    {
-        return Attribute::make(
-            get: fn (): User|Organization|null => $this->user_id !== null ? $this->user : $this->organization,
-        )->withoutObjectCaching();
-    }
-
-    public function state(): BelongsTo
-    {
-        return $this->belongsTo(State::class, "state_code", "code");
+        return $this->hasManyThrough(Cultivation::class, Plot::class);
     }
 
     public function area(): BelongsTo
     {
-        return $this->belongsTo(Area::class, "area_code", "code");
+        return $this->belongsTo(Area::class);
     }
 
-    public function users(): BelongsToMany
+    public function farmable(): MorphTo
     {
-        return $this->belongsToMany(User::class);
+        return $this->morphTo();
     }
 }

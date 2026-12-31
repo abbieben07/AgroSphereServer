@@ -1,10 +1,10 @@
 import Model from '@/models/Model'
-import User, { hasRole, Role } from '@/models/User'
+import Admin, { hasRole, Role } from '@/models/Admin'
 
 export default class Gate {
     private policies: object
 
-    constructor(private user?: User) {
+    constructor(private user?: Admin | null) {
         this.policies = {}
 
         const files = import.meta.glob('@/policies/*Policy*', { eager: true })

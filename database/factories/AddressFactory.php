@@ -4,7 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Address;
 use App\Models\Area;
-use App\Models\State;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -13,17 +13,15 @@ class AddressFactory extends Factory
 {
     public function definition(): array
     {
+        $owner = Organization::doesntHave("address")->inRandomOrder()->first()
+            ?? User::doesntHave("address")->inRandomOrder()->first();
+
         return [
-            "addressable_type" => User::class,
-            "addressable_id"   => User::factory(),
+            "addressable_type" => $owner?->getMorphClass() ?? User::class,
+            "addressable_id"   => $owner?->id ?? User::factory(),
             "street"           => fake()->streetAddress(),
             "city"             => fake()->city(),
-            "area_id"          => function (): string {
-                $state = State::create(["code" => fake()->unique()->bothify("ST-#####"), "label" => fake()->city()]);
-
-                return $state->areas()->create(["code" => fake()->unique()->bothify("AR-#####"), "label" => fake()->city()])->id;
-            },
-            "state_id" => fn (array $attributes): string => Area::findOrFail($attributes["area_id"])->state->id,
+            "area_id"          => Area::inRandomOrder()->value("id") ?? Area::factory(),
         ];
     }
 }

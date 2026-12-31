@@ -1,8 +1,7 @@
 <?php
 
 use Illuminate\Cookie\Middleware\EncryptCookies;
-use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
-use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Laravel\Sanctum\Sanctum;
 
 return [
@@ -18,11 +17,7 @@ return [
     |
     */
 
-    "stateful" => explode(",", env("SANCTUM_STATEFUL_DOMAINS", sprintf(
-        "%s%s",
-        "localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1",
-        Sanctum::currentApplicationUrlWithPort()
-    ))),
+    "stateful" => explode(",", env("SANCTUM_STATEFUL_DOMAINS", ltrim(Sanctum::currentApplicationUrlWithPort(), ","))),
 
     /*
     |--------------------------------------------------------------------------
@@ -78,9 +73,10 @@ return [
     */
 
     "middleware" => [
-        "authenticate_session" => AuthenticateSession::class,
+        // Run AuthenticateSession after auth:sanctum selects the farmer instead of the default admin guard.
+        "authenticate_session" => null,
         "encrypt_cookies"      => EncryptCookies::class,
-        "validate_csrf_token"  => ValidateCsrfToken::class,
+        "validate_csrf_token"  => PreventRequestForgery::class,
     ],
 
 ];

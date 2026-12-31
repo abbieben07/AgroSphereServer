@@ -12,10 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create("organizations", function (Blueprint $table) {
-            $table->ulid("id")->primary();
+            $table->id();
             $table->string("title");
-            $table->string("cac", 64)->unique();
-            $table->text("address");
+            $table->string("cac", 64);
+            $table->string("email");
+            $table->string("phone");
+            $table->string("website")->nullable();
             $table->timestamps();
         });
     }

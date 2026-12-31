@@ -49,7 +49,6 @@
                                 <span class="text-primary fs-3">{{ user.name }}</span>
                                 <div class="d-flex justify-content-between fs-6">
                                     <span class="text-muted">Email: {{ user.email }}</span>
-                                    <span class="text-muted">Role: {{ user.role }}</span>
                                 </div>
                             </div>
                             </Link>

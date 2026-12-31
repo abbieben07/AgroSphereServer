@@ -3,19 +3,23 @@
 namespace App\Models;
 
 use App\Traits\HasAddress;
+use Database\Factories\OrganizationFactory;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 
 /**
  * A registered farming organisation identified by its CAC number.
  *
- * @property string $id
+ * @property int $id
  * @property string $title
  * @property string $cac
+ * @property string $email
+ * @property string $phone
+ * @property ?string $website
  * @property-read ?Address $address
  * @property ?Carbon $created_at
  * @property ?Carbon $updated_at
@@ -24,7 +28,9 @@ use Illuminate\Support\Carbon;
 class Organization extends Model
 {
     use HasAddress;
-    use HasUlids;
+
+    /** @use HasFactory<OrganizationFactory> */
+    use HasFactory;
 
     /** @var array<int, string> */
     protected $guarded = [
@@ -38,8 +44,8 @@ class Organization extends Model
         return $this->belongsToMany(User::class);
     }
 
-    public function farms(): HasMany
+    public function farms(): MorphMany
     {
-        return $this->hasMany(Farm::class);
+        return $this->morphMany(Farm::class, "farmable");
     }
 }

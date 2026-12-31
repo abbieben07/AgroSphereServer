@@ -61,7 +61,10 @@ export default toNative(Profile)
 			<p class="mt-3">You’ll keep your login and personal address. Your organisation will own your personal farms, and its members will have access to them. Farms shared with you will keep their current owners.</p>
 			<AccountForm :action="route('profile.ajax.convert')" submit-label="Convert permanently">
 				<label>Organisation name<input name="title" class="form-control" required maxlength="255" autocomplete="organization" /></label>
-				<label>CAC registration number<input name="cac" class="form-control" required maxlength="64" /></label>
+				<label>CAC registration number<input name="cac" class="form-control" required maxlength="10" placeholder="RC-1234567" /></label>
+				<label>Organisation email<input name="email" type="email" class="form-control" required maxlength="255" /></label>
+				<label>Organisation phone<input name="phone" type="tel" class="form-control" required /></label>
+				<label>Website (optional)<input name="website" type="url" class="form-control" maxlength="255" /></label>
 				<AddressFields :states="states" business />
 				<label>Current password<input type="password" name="current_password" autocomplete="current-password" class="form-control" required /></label>
 				<div class="form-check">

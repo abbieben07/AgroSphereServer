@@ -27,7 +27,7 @@
 </template>
 
 <script lang="ts">
-import { hasRole } from '@/models/User'
+import { hasRole } from '@/models/Admin'
 import { usePage } from '@inertiajs/vue3'
 import { Component, Prop, Setup, toNative, Vue } from 'vue-facing-decorator'
 import { RouteParams } from 'ziggy-js'

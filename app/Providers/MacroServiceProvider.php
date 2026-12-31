@@ -5,7 +5,6 @@ namespace App\Providers;
 use App\Custom\Datatable;
 use App\Custom\Dusk\Select2;
 use App\Custom\Lists;
-use App\Custom\Lister;
 use App\Custom\Router;
 use App\Custom\Select;
 use Illuminate\Database\Eloquent\Builder as Model;

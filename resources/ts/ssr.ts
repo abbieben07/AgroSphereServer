@@ -1,7 +1,7 @@
 //@ts-ignore
 import { Ziggy } from '@/js/ziggy'
 import { MoneyData } from '@/models/Money'
-import User from '@/models/User'
+import Admin from '@/models/Admin'
 import Gate from '@/ts/gate'
 import Form from '@/vue/components/Form.vue'
 import Step from '@/vue/components/Step.vue'
@@ -88,7 +88,7 @@ createServer((_page) =>
 			}
 
 			//@ts-ignore
-			const user = props.initialPage.props?.auth?.user as User
+			const user = props.initialPage.props?.auth?.user as Admin
 			app.use(plugin)
 			app.use(ZiggyVue, Ziggy)
 			if (import.meta.env.PROD) {

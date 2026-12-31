@@ -64,7 +64,7 @@
 </template>
 
 <script lang="ts">
-import { hasRole, Role } from '@/models/User'
+import { hasRole, Role } from '@/models/Admin'
 import MenuList from '@/vue/components/Menu.vue'
 import { MenuItem } from '@/vue/utils/Menu'
 import { usePage } from '@inertiajs/vue3'

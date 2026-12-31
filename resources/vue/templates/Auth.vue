@@ -1,17 +1,3 @@
-<script lang="ts">
-import { Head } from '@inertiajs/vue3'
-import { Component, Prop, Vue, toNative } from 'vue-facing-decorator'
-
-@Component({ components: { Head } })
-class Auth extends Vue {
-	@Prop({ type: String, required: true })
-	readonly title!: string
-
-	@Prop({ type: Boolean, default: false })
-	readonly wide!: boolean
-}
-export default toNative(Auth)
-</script>
 <template>
 	<main class="account">
 		<Head :title="title"><meta name="referrer" content="same-origin" /></Head>
@@ -29,13 +15,46 @@ export default toNative(Auth)
 		</aside>
 		<section class="workspace">
 			<div class="panel" :class="{ wide }">
-				<h1>{{ title }}</h1>
-				<div v-if="$page.props.flash?.message" role="status" class="alert alert-success">{{ $page.props.flash.message }}</div>
+				<slot name="heading"
+					><h1>{{ title }}</h1></slot
+				>
+				<Alert ref="flash" class="alert-success" />
+				<slot name="banner" />
 				<slot />
 			</div>
 		</section>
 	</main>
 </template>
+
+<script lang="ts">
+import Alert from '@/vue/components/Alert.vue'
+import { Head } from '@inertiajs/vue3'
+import { Component, Prop, Ref, Vue, Watch, toNative } from 'vue-facing-decorator'
+
+@Component({ components: { Alert, Head } })
+class Auth extends Vue {
+	@Prop({ type: String, required: true })
+	readonly title!: string
+
+	@Prop({ type: Boolean, default: false })
+	readonly wide!: boolean
+
+	@Ref('flash')
+	readonly flash!: InstanceType<typeof Alert>
+
+	mounted() {
+		this.showFlash()
+	}
+
+	@Watch('$page.props.flash.message')
+	showFlash() {
+		const message = this.$page.props.flash?.message
+		this.flash.setErrors(message ? [message] : [])
+	}
+}
+export default toNative(Auth)
+</script>
+
 <style scoped>
 .account {
 	display: grid;
@@ -81,21 +100,6 @@ h1 {
 	letter-spacing: -0.045em;
 	margin: 0 0 1.6rem;
 }
-.panel :deep(form) {
-	display: grid;
-	gap: 1.15rem;
-}
-.panel :deep(label) {
-	display: block;
-	font-weight: 600;
-}
-.panel :deep(.form-control),
-.panel :deep(.form-select) {
-	margin-top: 0.4rem;
-	min-height: 3rem;
-	border: 1px solid #c5d2ca;
-	border-radius: 0.5rem;
-}
 .panel :deep(a) {
 	color: #176245;
 	font-weight: 600;
@@ -115,7 +119,7 @@ h1 {
 .panel :deep(.btn-primary:hover) {
 	background: #103d31;
 }
-.panel :deep([role='alert']) {
+.panel :deep(.alert-danger) {
 	color: #9b3028;
 	font-size: 0.92rem;
 	overflow-wrap: anywhere;

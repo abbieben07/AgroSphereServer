@@ -71,8 +71,6 @@
                             <img class="avatar" :src="avatar" alt="" />
                             <span class="mt-2 mb-0 fw-medium">{{ user.fullname }}</span>
                             <span class="mb-0 text-muted fs-sm fw-medium text-uppercase">{{ user.role }}</span>
-                            <span class="fs-sm fw-medium text-truncate">{{ user.group?.title }}</span>
-                            <span v-if="user.role === 'user'" class="fs-sm fw-medium text-muted">{{ $render.figure(user.company?.balance) }} Credits</span>
                         </div>
                         <div class="p-2">
                             <!-- <a class="dropdown-item d-flex align-items-center justify-content-between" href="be_pages_generic_inbox.html">
@@ -182,7 +180,7 @@
 <script lang="ts">
 import { router } from '@inertiajs/vue3'
 import type Notification from '@/models/Notification'
-import User from '@/models/User'
+import Admin from '@/models/Admin'
 import Link from '@/vue/components/Link.vue'
 import qs from 'qs'
 import { Component, Vue, toNative } from 'vue-facing-decorator'
@@ -310,7 +308,7 @@ class Header extends Vue {
     }
 
     get user() {
-        return this.$auth.user as User
+        return this.$auth.user as Admin
     }
 
     get initials() {

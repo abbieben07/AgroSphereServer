@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\AccountStatus;
 use App\Enums\User\GidType;
-use App\Enums\User\Role;
 use App\Enums\User\Type;
 use App\Traits\BaseModel;
 use App\Traits\HasAddress;
@@ -12,10 +12,11 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Laravel\Sanctum\HasApiTokens;
 
 /**
  * The personal account used by individual farmers and organisation members.
@@ -29,14 +30,12 @@ use Illuminate\Support\Carbon;
  * @property ?Carbon $phone_verified_at
  * @property string $password
  * @property ?string $remember_token
- * @property ?Carbon $suspended_at
- * @property Role $role
+ * @property AccountStatus $status
  * @property ?GidType $gid_type
  * @property ?string $gid
  * @property-read ?Address $address
  * @property-read ?Type $farmer_type
  * @property-read string $fullname
- * @property-read ?Individual $individual
  * @property-read ?Organization $organization
  * @property-read Collection<int, Organization> $organizations
  */
@@ -44,6 +43,7 @@ class User extends Authenticatable
 {
     use BaseModel;
     use HasAddress;
+    use HasApiTokens;
 
     /** @use HasFactory<UserFactory> */
     use HasFactory;
@@ -56,33 +56,36 @@ class User extends Authenticatable
         "updated_at",
         "created_at",
         "remember_token",
-        "suspended_at",
+        "status",
     ];
 
     /** @var array<int, string> */
     protected $hidden = ["password", "remember_token", "gid", "gid_type", "address"];
-
-    /** @var array<string, mixed> */
-    protected $attributes = [
-        "role" => Role::FARMER->value,
-    ];
 
     protected function casts(): array
     {
         return [
             "email_verified_at" => "datetime",
             "phone_verified_at" => "datetime",
-            "suspended_at"      => "datetime",
+            "status"            => AccountStatus::class,
             "password"          => "hashed",
-            "role"              => Role::class,
             "gid"               => "encrypted",
             "gid_type"          => GidType::class,
         ];
     }
 
-    public function address(): MorphOne
+    public function pendingContact(): ?string
     {
-        return $this->morphOne(Address::class, "addressable");
+        if ($this->email && ! $this->email_verified_at) {
+            return "email";
+        }
+
+        return $this->phone && ! $this->phone_verified_at ? "phone" : null;
+    }
+
+    public function farms(): MorphMany
+    {
+        return $this->morphMany(Farm::class, "farmable");
     }
 
     public function organizations(): BelongsToMany
@@ -90,9 +93,36 @@ class User extends Authenticatable
         return $this->belongsToMany(Organization::class);
     }
 
-    public function organization()
+    public function organization(): Attribute
     {
-        return $this->organizations()->first();
+        return Attribute::get(fn (): ?Organization => $this->relationLoaded("organizations")
+            ? $this->organizations->first()
+            : $this->organizations()->first())->withoutObjectCaching();
+    }
+
+    public function farmerType(): Attribute
+    {
+        return Attribute::get(function (): ?Type {
+            if ($this->organization) {
+                return Type::ORGANIZATIONAL;
+            }
+
+            return $this->gid_type ? Type::INDIVIDUAL : null;
+        })->withoutObjectCaching();
+    }
+
+    public function canSetupProfile(): bool
+    {
+        return ! $this->isSuspended()
+            && $this->email && $this->email_verified_at
+            && $this->phone && $this->phone_verified_at
+            && $this->gid_type === null
+            && $this->farmer_type === null;
+    }
+
+    public function canConvertToOrganization(): bool
+    {
+        return $this->farmer_type === Type::INDIVIDUAL && ! $this->organization;
     }
 
     public function fullname(): Attribute
@@ -104,16 +134,6 @@ class User extends Authenticatable
 
     public function isSuspended(): bool
     {
-        return $this->suspended_at !== null;
-    }
-
-    public function hasAnyRole(array $roles): bool
-    {
-        return in_array($this->role, $roles, true);
-    }
-
-    public function hasRole(Role|array $role): bool
-    {
-        return is_array($role) ? $this->hasAnyRole($role) : $this->role === $role;
+        return $this->status !== AccountStatus::ACTIVE;
     }
 }

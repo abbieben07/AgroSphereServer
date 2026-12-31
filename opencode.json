@@ -4,6 +4,9 @@
         "laravel-boost": {
             "type": "local",
             "enabled": true,
+            "environment": {
+                "XDEBUG_MODE": "off"
+            },
             "command": [
                 "php",
                 "artisan",

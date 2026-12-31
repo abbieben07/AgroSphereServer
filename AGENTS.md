@@ -5,6 +5,8 @@ Use Bun for frontend tooling and Playwright commands.
 
 ## Start Here
 
+- Record new owner preferences, corrections, coding patterns and workflow decisions in the relevant `.ai/notes/` file as you learn them. Update stale guidance and apply the latest instructions to subsequent work. Keep credentials and private data out of notes.
+- Read [AgroSphere coding preferences](.ai/notes/AGROSPHERE_CODING.md) first. Work one requested action at a time. Always compare the closest AgroSphere example with the corresponding implementation in CarbonRegistry or Swap before making changes. Record what you learn locally.
 - Read [the application documentation](docs/README.md) and [durable application understanding](.ai/notes/APPLICATION_UNDERSTANDING.md) before domain work. They cover the model-first architecture, coding paradigms, current package-version discrepancies, and unresolved implementation boundaries.
 - Prefer real sibling files over generic framework assumptions.
 - Treat [README.md](README.md) as stock Laravel boilerplate, not project guidance.

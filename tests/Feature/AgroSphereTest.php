@@ -1,10 +1,12 @@
 <?php
 
-use App\Enums\User\Role;
+use App\Enums\Admin\Role;
 use App\Enums\User\Type;
+use App\Models\Admin;
 use App\Models\Area;
 use App\Models\Category;
 use App\Models\Document;
+use App\Models\Farm;
 use App\Models\Organization;
 use App\Models\State;
 use App\Models\User;
@@ -12,6 +14,7 @@ use App\Services\AddressService;
 use App\Services\OrganizationService;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 uses(TestCase::class, DatabaseTransactions::class);
@@ -30,20 +33,21 @@ it("links onboarding areas to their states", function () {
         ->and($area->state->areas()->sole()->is($area))->toBeTrue();
 });
 
-it("defaults to farmer and persists the account role", function () {
-    $user = User::factory()->create();
-    expect($user->refresh()->role)->toBe(Role::FARMER);
+it("defaults staff to manager and persists roles only on admins", function () {
+    $admin = Admin::factory()->create();
+    expect(Schema::hasColumn("users", "role"))->toBeFalse();
+    expect($admin->refresh()->role)->toBe(Role::MANAGER);
 
     foreach ([Role::MANAGER, Role::ADMIN] as $role) {
-        $user->role = $role;
-        $user->save();
-        expect($user->refresh()->hasRole($role))->toBeTrue();
+        $admin->role = $role;
+        $admin->save();
+        expect($admin->refresh()->hasRole($role))->toBeTrue();
     }
 });
 
 it("rejects unknown roles in PostgreSQL", function () {
-    $user = User::factory()->create();
-    User::whereKey($user)->update(["role" => "owner"]);
+    $admin = Admin::factory()->create();
+    Admin::whereKey($admin)->update(["role" => "owner"]);
 })->throws(QueryException::class, "23514");
 
 it("keeps verified phone accounts distinct even without an email", function () {
@@ -57,40 +61,40 @@ it("permanently converts the individual to an organisation account", function ()
     $user           = $this->owner;
     $user->password = "Farm-password-123";
     $user->save();
-    $user->individual()->create();
+    $user->update(["gid_type" => "nin", "gid" => "00123456789"]);
 
-    $this->actingAs($user)->post(route("profile.ajax.convert"), [
-        "title"        => "North Farms", "cac" => "rc123", "address" => $this->address,
+    $this->withToken($user->createToken("mobile")->plainTextToken)->postJson(route("api.profile.convert"), [
+        "title"        => "North Farms", "cac" => "rc-1234567", "email" => "north@example.test", "phone" => "+2348031234568", "address" => $this->address,
         "confirmation" => "on", "current_password" => "Farm-password-123",
-    ])->assertRedirectToRoute("profile.page.single");
+    ])->assertOk();
 
     $organization = $user->refresh()->organizations()->sole();
-    expect($user->individual)->toBeNull()
-        ->and($user->farmer_type)->toBe(Type::ORGANIZATIONAL)
-        ->and($organization->cac)->toBe("RC123")
+    expect($user->farmer_type)->toBe(Type::ORGANIZATIONAL)
+        ->and($organization->cac)->toBe("RC-1234567")
         ->and($organization->users()->sole()->is($user))->toBeTrue();
-    $this->actingAs($user)->postJson(route("profile.ajax.convert"))->assertForbidden();
+    $this->withToken($user->createToken("mobile")->plainTextToken)->postJson(route("api.profile.convert"))->assertForbidden();
 });
 
 it("prevents an individual profile after conversion even if membership ends", function () {
-    $user = $this->owner;
-    $user->individual()->create();
-    $user->load(["individual", "organizations"]);
+    $user           = $this->owner;
+    $user->gid_type = "nin";
+    $user->save();
     expect($user->farmer_type)->toBe(Type::INDIVIDUAL);
 
     $service      = new OrganizationService($user);
-    $organization = $service->convert(fluent(["title" => "North Farms", "cac" => "RC123", "address" => $this->address]));
+    $organization = $service->convert(fluent(["title" => "North Farms", "cac" => "RC-1234567", "email" => "north@example.test", "phone" => "+2348031234568", "address" => $this->address]));
     expect($user->farmer_type)->toBe(Type::ORGANIZATIONAL);
 
     $user->organizations()->detach($organization);
     expect($user->farmer_type)->toBeNull()
         ->and($user->canConvertToOrganization())->toBeFalse();
-    $user->individual()->create();
-})->throws(QueryException::class, "23514");
+});
 
 describe("farm ownership and access", function (): void {
     beforeEach(function (): void {
-        $this->farm = $this->owner->ownedFarms()->create(["name" => "North", "type_code" => "crop", "state_code" => "TEST", "area_code" => "LOCAL"]);
+        $this->farm = new Farm(["name" => "North", "type_code" => "crop", "state_code" => "TEST", "area_code" => "LOCAL"]);
+        $this->farm->user()->associate($this->owner);
+        $this->farm->save();
     });
 
     it("links a farm to its location and address", function (): void {
@@ -102,57 +106,63 @@ describe("farm ownership and access", function (): void {
     });
 
     it("transfers only personally owned farms during conversion", function (): void {
-        $individual = $this->owner->individual()->create();
+        $this->owner->update(["gid_type" => "nin", "gid" => "00123456789"]);
+        $this->owner->load("organizations");
+
         $other      = User::factory()->create();
         $shared     = $this->farm->replicate();
-        $other->ownedFarms()->save($shared);
-        $this->owner->farms()->attach($shared);
+        $shared->user()->associate($other);
+        $shared->save();
+        $shared->users()->attach($this->owner);
 
-        expect($this->farm->individual->is($individual))->toBeTrue();
+        expect($this->farm->owner->is($this->owner))->toBeTrue();
         $service      = new OrganizationService($this->owner);
-        $organization = $service->convert(fluent(["title" => "North Farms", "cac" => "RC123", "address" => $this->address]));
+        $organization = $service->convert(fluent(["title" => "North Farms", "cac" => "RC-1234567", "email" => "north@example.test", "phone" => "+2348031234568", "address" => $this->address]));
 
         expect($this->farm->fresh()->owner->is($organization))->toBeTrue()
+            ->and($this->owner->farmer_type)->toBe(Type::ORGANIZATIONAL)
             ->and($shared->fresh()->owner->is($other))->toBeTrue()
-            ->and($this->owner->accessibleFarms()->count())->toBe(2);
+            ->and($shared->users()->sole()->is($this->owner))->toBeTrue()
+            ->and($organization->users()->sole()->is($this->owner))->toBeTrue();
     });
 
-    it("links multiple farms and users without changing roles", function () {
+    it("links multiple farms and users without staff roles", function () {
         $farmer  = User::factory()->create();
-        $manager = User::factory()->create(["role" => Role::MANAGER]);
+        $member  = User::factory()->create();
         $other   = $this->farm->replicate();
         $other->save();
-        $farmer->farms()->attach([$this->farm->id, $other->id]);
-        $this->farm->users()->attach($manager);
+        $this->farm->users()->attach($farmer);
+        $other->users()->attach($farmer);
+        $this->farm->users()->attach($member);
 
         expect($this->farm->users()->count())->toBe(2)
-            ->and($farmer->farms()->count())->toBe(2)
-            ->and($manager->farms()->sole()->is($this->farm))->toBeTrue();
+            ->and(Farm::query()->whereAttachedTo($farmer)->count())->toBe(2)
+            ->and(Farm::query()->whereAttachedTo($member)->sole()->is($this->farm))->toBeTrue();
 
-        $farmer->farms()->detach($this->farm);
-        expect($farmer->farms()->sole()->is($other))->toBeTrue()
-            ->and($this->farm->users()->sole()->role)->toBe(Role::MANAGER);
+        $this->farm->users()->detach($farmer);
+        expect(Farm::query()->whereAttachedTo($farmer)->sole()->is($other))->toBeTrue()
+            ->and($this->farm->users()->sole()->is($member))->toBeTrue();
     });
 
     it("prevents duplicate farm links", function () {
         $user = User::factory()->create();
         $this->farm->users()->attach($user);
-        $user->farms()->attach($this->farm);
+        $this->farm->users()->attach($user);
     })->throws(QueryException::class, "23505");
 
     it("keeps personal and organisational farm ownership separate from shared access", function () {
         $organization = Organization::create(["title" => "Test cooperative", "cac" => "RC102"]);
         $farm         = $organization->farms()->create(["name" => "South", "type_code" => "crop", "state_code" => "TEST", "area_code" => "LOCAL"]);
         $this->owner->organizations()->attach($organization);
-        $this->owner->farms()->attach($farm);
+        $farm->users()->attach($this->owner);
 
         expect($this->farm->fresh()->owner->is($this->owner))->toBeTrue()
-            ->and($this->owner->ownedFarms()->sole()->is($this->farm))->toBeTrue()
+            ->and(Farm::query()->whereBelongsTo($this->owner)->sole()->is($this->farm))->toBeTrue()
             ->and($farm->fresh()->owner->is($organization))->toBeTrue()
             ->and($organization->farms()->sole()->is($farm))->toBeTrue()
             ->and($farm->user)->toBeNull();
 
-        $this->owner->farms()->detach($farm);
+        $farm->users()->detach($this->owner);
         $this->owner->organizations()->detach($organization);
         expect($farm->fresh()->owner->is($organization))->toBeTrue();
     });
@@ -184,7 +194,7 @@ describe("farm management and advisory features", function (): void {
 
     it("clears field access and unassigns tasks when a farm link is removed", function () {
         $user = User::factory()->create();
-        $user->farms()->attach($this->farm);
+        $this->farm->users()->attach($user);
         $user->scopes()->create(["farm_id" => $this->farm->id, "field_id" => $this->field->id]);
         Category::create(["code" => "work", "kind" => "task", "label" => "Work"]);
         $task = $this->farm->tasks()->create([

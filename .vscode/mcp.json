@@ -1,14 +1,21 @@
 {
 	"servers": {
 		"laravel-boost": {
+			"type": "stdio",
 			"command": "php",
-			"args": ["artisan", "boost:mcp"]
+			"args": ["${workspaceFolder}/artisan", "boost:mcp"],
+			"env": {
+				"XDEBUG_MODE": "off"
+			}
+		},
+		"vite": {
+			"type": "sse",
+			"url": "https://localhost:5173/__mcp/sse"
 		},
 		"smartbear": {
-			"envFile": "${workspaceFolder}/.env.development",
 			"type": "stdio",
-			"command": "npx",
-			"args": ["-y", "@smartbear/mcp@latest"],
+			"command": "node",
+			"args": ["${workspaceFolder}/node_modules/@smartbear/mcp/dist/index.js"],
 			"env": {
 				"BUGSNAG_AUTH_TOKEN": "${input:bugsnag_auth_token}",
 				"BUGSNAG_PROJECT_API_KEY": "${input:bugsnag_project_api_key}"
@@ -25,7 +32,7 @@
 		{
 			"id": "bugsnag_project_api_key",
 			"description": "BugSnag Project API Key - for single project interactions",
-			"password": false,
+			"password": true,
 			"type": "promptString"
 		}
 	]

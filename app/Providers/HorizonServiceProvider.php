@@ -2,7 +2,8 @@
 
 namespace App\Providers;
 
-use App\Enums\User\Role;
+use App\Enums\Admin\Role;
+use App\Models\Admin;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Horizon\Horizon;
@@ -35,6 +36,6 @@ class HorizonServiceProvider extends HorizonApplicationServiceProvider
      */
     protected function gate()
     {
-        Gate::define("viewHorizon", fn (?User $user) => $user?->hasRole(Role::ADMIN) or $this->app->environment("local"));
+        Gate::define("viewHorizon", fn (Admin|User|null $user): bool => ($user instanceof Admin && $user->hasRole(Role::ADMIN)) || $this->app->environment("local"));
     }
 }

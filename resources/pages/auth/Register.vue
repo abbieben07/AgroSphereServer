@@ -17,21 +17,31 @@ class Register extends Vue {
 	farmerType = 'individual'
 	step = 0
 	phone = ''
-	verifiedPhone = ''
-	pendingPhone = ''
+	email = ''
+	channel: 'phone' | 'email' = 'phone'
+	verifiedContact = ''
+	pendingContact = ''
 	code = ''
 	busy = false
 	errors: string[] = []
 	remaining = 0
 	timer?: ReturnType<typeof setInterval>
 
+	get destination() {
+		return this.channel === 'phone' ? this.phone : this.email
+	}
+
+	get contact() {
+		return { channel: this.channel, [this.channel]: this.destination }
+	}
+
 	get steps() {
 		return this.farmerType === 'organizational' ? ['Account', 'Verify', 'Profile', 'Organisation'] : ['Account', 'Verify', 'Profile']
 	}
 
 	get action() {
-		if (this.step === 0) return this.phone && [this.pendingPhone, this.verifiedPhone].includes(this.phone) ? 'Continue' : 'Send verification code'
-		if (this.step === 1) return 'Verify phone'
+		if (this.step === 0) return this.destination && [this.pendingContact, this.verifiedContact].includes(this.destination) ? 'Continue' : 'Send verification code'
+		if (this.step === 1) return this.channel === 'phone' ? 'Verify phone' : 'Verify email'
 		return this.step === this.steps.length - 1 ? 'Create farmer account' : 'Continue'
 	}
 
@@ -50,16 +60,16 @@ class Register extends Vue {
 		this.errors = []
 		try {
 			if (verify) {
-				await this.$http.post(this.route('auth.ajax.register.verify'), { phone: this.phone, code: this.code })
-				this.verifiedPhone = this.phone
-				this.pendingPhone = ''
+				await this.$http.post(this.route('auth.ajax.register.verify'), { ...this.contact, code: this.code })
+				this.verifiedContact = this.destination
+				this.pendingContact = ''
 				this.code = ''
 				this.move(2)
 			} else {
-				await this.$http.post(this.route('auth.ajax.register.code'), { phone: this.phone })
-				this.verifiedPhone = ''
+				await this.$http.post(this.route('auth.ajax.register.code'), this.contact)
+				this.verifiedContact = ''
 				this.code = ''
-				this.pendingPhone = this.phone
+				this.pendingContact = this.destination
 				this.remaining = 60
 				clearInterval(this.timer)
 				this.timer = setInterval(() => {
@@ -69,7 +79,7 @@ class Register extends Vue {
 			}
 		} catch (error) {
 			const response = isAxiosError<{ errors?: Record<string, string[]> }>(error) ? error.response : undefined
-			this.errors = response?.data?.errors ? Object.values<string[]>(response.data.errors).flat() : [response?.status === 429 ? 'Too many attempts. Please wait a minute.' : 'Could not verify your phone. Please try again.']
+			this.errors = response?.data?.errors ? Object.values<string[]>(response.data.errors).flat() : [response?.status === 429 ? 'Too many attempts. Please wait a minute.' : 'Could not complete verification. Please try again.']
 		} finally {
 			this.busy = false
 		}
@@ -86,8 +96,8 @@ class Register extends Vue {
 				this.errors = ['The passwords do not match.']
 				return
 			}
-			if (this.verifiedPhone && this.phone === this.verifiedPhone) return this.move(2)
-			if (this.pendingPhone && this.phone === this.pendingPhone) return this.move(1)
+			if (this.verifiedContact && this.destination === this.verifiedContact) return this.move(2)
+			if (this.pendingContact && this.destination === this.pendingContact) return this.move(1)
 			return this.challenge(false)
 		}
 		if (this.step === 1) return this.challenge(true)
@@ -97,8 +107,8 @@ class Register extends Vue {
 			preserveState: true,
 			onError: (errors) => {
 				const key = Object.keys(errors)[0] ?? ''
-				if (errors.phone) this.verifiedPhone = ''
-				this.move(['firstname', 'lastname', 'phone', 'password', 'password_confirmation'].includes(key) ? 0 : key.startsWith('organization') ? 3 : 2)
+				if (errors[this.channel]) this.verifiedContact = ''
+				this.move(['firstname', 'lastname', 'phone', 'email', 'channel', 'password', 'password_confirmation'].includes(key) ? 0 : key.startsWith('organization') ? 3 : 2)
 				this.errors = Object.values(errors).flat()
 			},
 			onFinish: () => {
@@ -126,16 +136,25 @@ export default toNative(Register)
 				<div class="pair">
 					<label>First name<input name="firstname" class="form-control" autocomplete="given-name" maxlength="255" required /></label>
 					<label>Last name<input name="lastname" class="form-control" autocomplete="family-name" maxlength="255" required /></label>
-					<label class="phone">Phone number<input name="phone" v-model.trim="phone" :readonly="busy" type="tel" class="form-control" autocomplete="tel" placeholder="0803 123 4567" required /></label>
+					<label>Phone number<input name="phone" v-model.trim="phone" :readonly="busy" type="tel" class="form-control" autocomplete="tel" placeholder="0803 123 4567" required /></label>
+					<label>Email address<input name="email" v-model.trim="email" :readonly="busy" class="form-control" type="email" autocomplete="email" maxlength="255" required /></label>
 					<label>Password<input name="password" type="password" class="form-control" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required /></label>
 					<label>Confirm password<input name="password_confirmation" type="password" autocomplete="new-password" class="form-control" required /></label>
 				</div>
+				<fieldset class="mt-4" :disabled="busy">
+					<legend>Where should we send your code?</legend>
+					<div class="d-flex gap-4">
+						<label><input type="radio" name="channel" v-model="channel" value="phone" /> Text message</label>
+						<label><input type="radio" name="channel" v-model="channel" value="email" /> Email</label>
+					</div>
+					<p class="small mt-2 mb-0">You’ll verify your {{ channel === 'phone' ? 'email address' : 'phone number' }} when you log in.</p>
+				</fieldset>
 			</fieldset>
 
 			<fieldset v-if="step === 1" data-current="true">
-				<legend>Verify your phone number</legend>
+				<legend>Verify your {{ channel === 'phone' ? 'phone number' : 'email address' }}</legend>
 				<p>
-					Enter the six-digit code sent to <strong>{{ phone }}</strong>. It expires in 5 minutes.
+					Enter the six-digit code sent to <strong>{{ destination }}</strong>. It expires in 5 minutes.
 				</p>
 				<label>Verification code<input class="form-control" v-model="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
 				<button type="button" class="btn btn-link px-0" :disabled="busy || remaining > 0" @click="challenge(false)">{{ remaining ? 'Resend code in ' + remaining + 's' : 'Resend code' }}</button>
@@ -173,8 +192,8 @@ legend {
 	font-size: 0.92rem;
 }
 
-.phone {
-	grid-column: 1 / -1;
+input[type='radio'] {
+	accent-color: #176245;
 }
 .steps {
 	display: flex;

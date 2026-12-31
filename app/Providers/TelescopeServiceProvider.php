@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Enums\User\Role;
-use App\Models\User;
+use App\Enums\Admin\Role;
+use App\Models\Admin;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Telescope\IncomingEntry;
@@ -57,11 +57,12 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
     protected function hideSensitiveRequestDetails()
     {
         Telescope::hideRequestParameters([
-            "_token", "token", "code", "password", "password_confirmation", "current_password",
+            "_token", "token", "challenge_id", "verification_token", "code", "password", "password_confirmation", "current_password",
             "gid", "gid_type", "address", "organization", "phone", "email",
         ]);
 
-        Telescope::hideRequestHeaders(["cookie", "x-csrf-token", "x-xsrf-token"]);
+        Telescope::hideRequestHeaders(["authorization", "cookie", "x-csrf-token", "x-xsrf-token"]);
+        Telescope::hideResponseParameters(["token", "challenge_id", "verification_token"]);
     }
 
     /**
@@ -73,6 +74,6 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      */
     protected function gate()
     {
-        Gate::define("viewTelescope", fn (?User $user) => $user?->hasRole(Role::ADMIN) or $this->app->environment("local"));
+        Gate::define("viewTelescope", fn (?Admin $admin): bool => $admin?->hasRole(Role::ADMIN) || $this->app->environment("local"));
     }
 }

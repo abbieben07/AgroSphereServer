@@ -1,4 +1,4 @@
-import { Role } from '@/models/User'
+import { Role } from '@/models/Admin'
 import { type RouteParams } from 'ziggy-js'
 
 export interface MenuItem {

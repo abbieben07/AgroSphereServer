@@ -2,146 +2,110 @@
 
 namespace App\Services;
 
-use App\Custom\Vendors\Termii;
-use App\Enums\User\Role;
-use App\Enums\User\Type;
-use App\Models\Organization;
 use App\Models\User;
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Fluent;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthService extends Service
 {
-    public function sendRegistrationCode(string $phone): void
+    public function register(Fluent $data)
     {
-        $local   = app()->environment(["local", "development"]);
-        $failure = "We couldn’t send the code. Please try again later.";
+        $user            = new User;
+        $user->firstname = $data->firstname;
+        $user->lastname  = $data->lastname;
+        $user->email     = $data->email;
+        $user->phone     = $data->phone;
+        $user->password  = $data->password;
 
-        if (! $local && (! config("termii.api_key") || ! config("termii.from"))) {
-            throw ValidationException::withMessages(["phone" => $failure]);
-        }
-
-        if (! Cache::add("registration:sms:" . $phone, true, 60)) {
-            throw ValidationException::withMessages(["phone" => "Wait one minute before requesting another code."]);
-        }
-
-        $code = (string) random_int(100000, 999999);
-        try {
-            $sent = Termii::sendSMS(ltrim($phone, "+"), "Your AgroSphere registration code is {$code}. It expires in 5 minutes.", "dnd", $local);
-        } catch (ConnectionException) {
-            $sent = false;
-        }
-
-        if (! $sent) {
-            throw ValidationException::withMessages(["phone" => $failure]);
-        }
-
-        session()->put("registration", [
-            "phone"    => $phone,
-            "hash"     => Hash::make($code),
-            "expires"  => now()->addMinutes(5)->timestamp,
-            "attempts" => 0,
-        ]);
+        $user->save();
     }
 
-    public function verifyRegistrationCode(string $phone, #[\SensitiveParameter] string $code): void
+    public function login(Fluent $data): User
     {
-        $challenge = session("registration");
+        $user = User::where("email", strtolower($data->email))->first();
 
-        if (! isset($challenge["hash"]) || $challenge["phone"] !== $phone || $challenge["expires"] <= now()->timestamp || $challenge["attempts"] >= 5) {
-            throw ValidationException::withMessages(["code" => "Request a new code for this number."]);
+        if (! $user || ! Hash::check($data->password, $user->password)) {
+            throw ValidationException::withMessages([
+                "email" => ["The email or password is incorrect"],
+            ]);
         }
 
-        if (! Hash::check($code, $challenge["hash"])) {
-            session()->increment("registration.attempts");
-            throw ValidationException::withMessages(["code" => "Incorrect code. Check your message and try again."]);
-        }
-
-        session()->put("registration", ["phone" => $phone, "verified_at" => now()]);
+        return $user;
     }
 
-    public function verifiedAt(string $phone): Carbon
+    public function access(User $user, string $channel, string $device, ?bool $remember)
     {
-        $verifiedAt = session("registration.verified_at");
-
-        if (! $verifiedAt || session("registration.phone") !== $phone || $verifiedAt->lte(now()->subMinutes(30))) {
-            throw ValidationException::withMessages(["phone" => "Verify your phone number before creating your account."]);
-        }
-
-        return $verifiedAt;
-    }
-
-    public function register(#[\SensitiveParameter] Fluent $data, ?Carbon $verifiedAt = null): User
-    {
-        return DB::transaction(function () use ($data, $verifiedAt) {
-            $user                    = new User;
-            $user->firstname         = $data->firstname;
-            $user->lastname          = $data->lastname;
-            $user->email             = $data->email;
-            $user->phone             = $data->phone;
-            $user->phone_verified_at = $verifiedAt;
-            $user->gid_type          = $data->gid_type;
-            $user->gid               = $data->gid;
-            $user->role              = Role::FARMER;
-            $user->password          = $data->password;
-
-            $user->save();
-            app(AddressService::class)->save($user, $data->address);
-
-            if ($data->farmer_type === Type::ORGANIZATIONAL->value) {
-                $organization = new Organization;
-                app(OrganizationService::class)->register($organization, $user, fluent($data->organization));
-            } else {
-                $user->individual()->create();
-            }
-
-            return $user;
-        });
-    }
-
-    public function login(string $identifier, #[\SensitiveParameter] string $password): ?User
-    {
-        $query = User::query()->whereNull("suspended_at");
-
-        if (str_starts_with($identifier, "+")) {
-            $query->where("phone", $identifier)->whereNotNull("phone_verified_at");
+        if ($channel === "mobile") {
+            return $user->createToken($device)->plainTextToken;
         } else {
-            $query->where("email", $identifier);
+            return auth()->guard("web")->login($user, $remember ?? false);
         }
-
-        $user = $query->first();
-
-        return $user && Hash::check($password, $user->password) ? $user : null;
     }
 
-    public function recoverPassword(Fluent $data): void
+    public function sendEmailVerificationCode(): void
     {
-        Password::sendResetLink(["email" => strtolower($data->email), "suspended_at" => null]);
+        $code    = app()->isLocal() ? "123456" : Str::token();
+        $hashed  = Hash::make($code);
+
+        DB::table("email_verifications")->upsert([
+            "email"      => $this->user->email,
+            "code"       => $hashed,
+            "expired_at" => now()->addMinutes(30),
+        ], ["email"]);
+
+        // TODO: Send Email
     }
 
-    public function resetPassword(#[\SensitiveParameter] Fluent $data): void
+    public function markEmailAsVerified(string $code): ?User
     {
-        $credentials                 = $data->all();
-        $credentials["suspended_at"] = null;
+        $data = DB::table("email_verifications")->where(["email" => $this->user->email])->first();
 
-        $status = Password::reset($credentials, function (User $user, string $password) {
-            $user->password = $password;
-            $user->setRememberToken(Str::random(60));
-            $user->save();
+        abort_if(is_null($data), 404, "The email address supplied is not valid");
+        abort_unless(Hash::check($code, $data->code), 406, "The verification code supplied is not valid");
+        abort_unless(now()->lessThan($data->expired_at), 406, "The verification code supplied has expired");
 
-            event(new PasswordReset($user));
-        });
+        DB::table("email_verifications")->where("email", $this->user->email)->update(["verified_at" => now()]);
 
-        if ($status !== Password::PASSWORD_RESET) {
-            throw ValidationException::withMessages(["token" => "This reset link is invalid or has expired. Request a new link."]);
-        }
+        // DB::table("phone_verifications")->where("phone", $phone)->delete();
+
+        /** @var User */
+        $this->user->update(["email_verified_at" => now()]);
+
+        return $this->user;
+    }
+
+    public function sendPhoneVerificationCode(): void
+    {
+        $code    = app()->isLocal() ? "123456" : Str::token();
+        $hashed  = Hash::make($code);
+
+        DB::table("phone_verifications")->upsert([
+            "phone"      => $this->user->phone,
+            "code"       => $hashed,
+            "expired_at" => now()->addMinutes(30),
+        ], ["phone"]);
+
+        // TODO: Send SMS
+    }
+
+    public function markPhoneAsVerified(string $code): ?User
+    {
+        $data = DB::table("phone_verifications")->where(["phone" => $this->user->phone])->first();
+
+        abort_if(is_null($data), 404, "The phone number supplied is not valid");
+        abort_unless(Hash::check($code, $data->code), 406, "The verification code supplied is not valid");
+        abort_unless(now()->lessThan($data->expired_at), 406, "The verification code supplied has expired");
+
+        DB::table("phone_verifications")->where("phone", $this->user->phone)->update(["verified_at" => now()]);
+
+        // DB::table("phone_verifications")->where("phone", $phone)->delete();
+
+        /** @var User */
+        $this->user->update(["phone_verified_at" => now()]);
+
+        return $this->user;
     }
 }

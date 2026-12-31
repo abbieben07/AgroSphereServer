@@ -33,7 +33,6 @@ export default toNative(RegistrationDetails)
 			<fieldset>
 				<legend>{{ farmerType === 'individual' ? 'Personal details' : 'Contact person' }}</legend>
 				<div class="pair">
-					<label>Email address<input name="email" class="form-control" type="email" autocomplete="email" maxlength="255" required /></label>
 					<label
 						>Government ID type<select name="gid_type" class="form-select" required>
 							<option value="">Select ID type</option>

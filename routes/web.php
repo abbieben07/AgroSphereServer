@@ -1,29 +1,27 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect("/", "/login");
-
-Route::middleware("guest")->controller(AuthController::class)->group(function () {
-    Route::get("register", "registerPage")->name("register");
-    Route::post("register/code", "sendRegistrationCode")->middleware("throttle:5,1,register-send")->name("auth.ajax.register.code");
-    Route::post("register/verify", "verifyRegistrationCode")->middleware("throttle:10,1,register-verify")->name("auth.ajax.register.verify");
-    Route::post("register", "register")->middleware("throttle:10,1")->name("auth.ajax.register");
+Route::controller(AuthController::class)->middleware(["guest:admin"])->group(function () {
     Route::get("login", "loginPage")->name("login");
 
-    Route::prefix("password")->group(function () {
-        Route::get("recover", "recoverPasswordPage")->name("auth.page.password.recover");
-        Route::get("reset", "resetPasswordPage")->name("auth.page.password.reset");
-        Route::post("recover", "recoverPassword")->middleware("throttle:5,1")->name("auth.ajax.password.recover");
-        Route::post("reset", "resetPassword")->middleware("throttle:10,1")->name("auth.ajax.password.reset");
+    Route::name("auth.")->prefix("password")->group(function () {
+        Route::name("page.password.")->group(function () {
+            Route::get("recover", "recoverPasswordPage")->name("recover");
+            Route::get("reset", "resetPasswordPage")->name("reset");
+        });
+
+        Route::name("ajax.password.")->group(function () {
+            Route::post("recover", "recoverPassword")->name("recover")->middleware("throttle:5,1");
+            Route::post("reset", "resetPassword")->name("reset")->middleware("throttle:10,1");
+        });
     });
 });
 
-Route::middleware(["auth", "auth.session"])->prefix("profile")->name("profile.")->controller(ProfileController::class)->group(function () {
-    Route::get("/", "profilePage")->name("page.single");
-    Route::get("update", "profileUpdatePage")->name("page.update");
-    Route::post("convert", "convert")->middleware("throttle:5,1")->name("ajax.convert");
-    Route::patch("update", "profileUpdate")->middleware("throttle:20,1")->name("ajax.update");
+Route::middleware(["auth:admin", "auth.session"])->group(function () {
+    Route::controller(DashboardController::class)->group(function () {
+        Route::get("/", "dashboardPage")->name("dashboard.page");
+    });
 });
