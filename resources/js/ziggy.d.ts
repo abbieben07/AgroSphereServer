@@ -172,20 +172,65 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
+    "api.farm.plot.table": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        }
+    ],
+    "api.farm.plot.create": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        }
+    ],
+    "api.farm.plot.single": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        },
+        {
+            "name": "plot",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "api.farm.plot.update": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        },
+        {
+            "name": "plot",
+            "required": true,
+            "binding": "id"
+        }
+    ],
     "api.farm.group": [],
+    "api.farm.table": [],
     "api.farm.create": [],
     "api.farm.single": [
         {
             "name": "farm",
             "required": true,
-            "binding": "id"
+            "binding": "slug"
         }
     ],
     "api.farm.update": [
         {
             "name": "farm",
             "required": true,
-            "binding": "id"
+            "binding": "slug"
+        }
+    ],
+    "api.farm.delete": [
+        {
+            "name": "farm",
+            "required": true
         }
     ],
     "api.organization.create": [],
@@ -198,7 +243,157 @@ declare module 'ziggy-js' {
     "auth.page.password.reset": [],
     "auth.ajax.password.recover": [],
     "auth.ajax.password.reset": [],
-    "dashboard.page": []
+    "dashboard.page": [],
+    "farm.page.group": [],
+    "farm.ajax.table": [],
+    "farm.page.create": [],
+    "farm.page.single": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        }
+    ],
+    "farm.page.update": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        }
+    ],
+    "farm.ajax.create": [],
+    "farm.ajax.update": [
+        {
+            "name": "farm",
+            "required": true,
+            "binding": "slug"
+        }
+    ],
+    "plot.page.group": [],
+    "plot.ajax.table": [],
+    "plot.page.create": [],
+    "plot.page.single": [
+        {
+            "name": "plot",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "plot.page.update": [
+        {
+            "name": "plot",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "plot.ajax.create": [],
+    "plot.ajax.update": [
+        {
+            "name": "plot",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "crop.page.group": [],
+    "crop.ajax.table": [],
+    "crop.page.create": [],
+    "crop.page.single": [
+        {
+            "name": "crop",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "crop.page.update": [
+        {
+            "name": "crop",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "crop.ajax.create": [],
+    "crop.ajax.update": [
+        {
+            "name": "crop",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "user.page.group": [],
+    "user.ajax.table": [],
+    "user.page.create": [],
+    "user.page.single": [
+        {
+            "name": "user",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "user.page.update": [
+        {
+            "name": "user",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "user.ajax.create": [],
+    "user.ajax.update": [
+        {
+            "name": "user",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "organization.page.group": [],
+    "organization.ajax.table": [],
+    "organization.page.create": [],
+    "organization.page.single": [
+        {
+            "name": "organization",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "organization.page.update": [
+        {
+            "name": "organization",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "organization.ajax.create": [],
+    "organization.ajax.update": [
+        {
+            "name": "organization",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "admin.page.group": [],
+    "admin.ajax.table": [],
+    "admin.page.create": [],
+    "admin.page.single": [
+        {
+            "name": "admin",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "admin.page.update": [
+        {
+            "name": "admin",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "admin.ajax.create": [],
+    "admin.ajax.update": [
+        {
+            "name": "admin",
+            "required": true,
+            "binding": "id"
+        }
+    ]
 }
 }
 export {};

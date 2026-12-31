@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use App\Enums\Admin\Role;
+use App\Traits\BaseModel;
+use App\Traits\HasRoutes;
+use App\Traits\HasSlugs;
 use Database\Factories\AdminFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,20 +25,36 @@ use Illuminate\Support\Carbon;
  */
 class Admin extends Authenticatable
 {
+    use BaseModel;
+
     /** @use HasFactory<AdminFactory> */
     use HasFactory;
 
+    use HasRoutes;
+    use HasSlugs;
     use Notifiable;
 
-    protected $fillable = ["firstname", "lastname", "email", "password", "role"];
+    protected $guarded = [
+        "id",
+        "updated_at",
+        "created_at",
+        "deleted_at",
+    ];
 
     protected $attributes = ["role" => Role::MANAGER->value];
 
-    protected $hidden = ["password", "remember_token"];
+    protected $hidden = [
+        "password",
+        "remember_token",
+    ];
 
     protected function casts(): array
     {
-        return ["role" => Role::class, "password" => "hashed", "suspended_at" => "datetime"];
+        return [
+            "role"         => Role::class,
+            "password"     => "hashed",
+            "suspended_at" => "datetime",
+        ];
     }
 
     public function fullname(): Attribute

@@ -12,12 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create("states", function (Blueprint $table) {
-            $table->ulid("id")->primary();
-            $table->string("code", 20);
-            $table->string("label");
-            $table->boolean("enabled")->default(true);
-            $table->timestampsTz();
-            $table->unique(["code"]);
+            $table->id();
+            $table->string("title");
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

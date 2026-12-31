@@ -11,8 +11,7 @@ class StateFactory extends Factory
     public function definition(): array
     {
         return [
-            "code"  => fake()->unique()->bothify("ST-#####"),
-            "label" => fake()->state(),
+            "title"  => fake()->unique()->word(),
         ];
     }
 }

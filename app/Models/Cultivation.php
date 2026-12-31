@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use App\Casts\GeoPolygonCast;
+use App\Traits\BaseModel;
 use App\Traits\HasBoundary;
+use App\Traits\HasRoutes;
+use App\Traits\HasSlugs;
 use Database\Factories\CultivationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -32,29 +34,20 @@ use Illuminate\Support\Carbon;
  */
 class Cultivation extends Model
 {
+    use BaseModel;
     use HasBoundary;
 
     /** @use HasFactory<CultivationFactory> */
     use HasFactory;
 
-    use SoftDeletes;
+    use HasRoutes;
+    use HasSlugs;
 
-    protected $fillable = [
-        "farm_id",
-        "plot_id",
-        "crop_id",
-        "variety_id",
-        "season_id",
-        "boundary",
-        "planting_method",
-        "irrigation_method",
-        "planted_at",
-        "expected_harvest_at",
-        "harvested_at",
-        "expected_yield",
-        "actual_yield",
-        "status",
-        "metadata",
+    protected $guarded = [
+        "id",
+        "updated_at",
+        "created_at",
+        "deleted_at",
     ];
 
     protected $attributes = [

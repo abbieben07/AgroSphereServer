@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Traits\BaseModel;
 use App\Traits\HasAddress;
+use App\Traits\HasRoutes;
+use App\Traits\HasSlugs;
 use Database\Factories\OrganizationFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Carbon;
 
 /**
  * A registered farming organisation identified by its CAC number.
@@ -21,22 +23,25 @@ use Illuminate\Support\Carbon;
  * @property string $phone
  * @property ?string $website
  * @property-read ?Address $address
- * @property ?Carbon $created_at
- * @property ?Carbon $updated_at
  * @property-read Collection<int, User> $users
  */
 class Organization extends Model
 {
+    use BaseModel;
     use HasAddress;
 
     /** @use HasFactory<OrganizationFactory> */
     use HasFactory;
 
+    use HasRoutes;
+    use HasSlugs;
+
     /** @var array<int, string> */
     protected $guarded = [
         "id",
-        "created_at",
         "updated_at",
+        "created_at",
+        "deleted_at",
     ];
 
     public function users(): BelongsToMany

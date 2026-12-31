@@ -3,17 +3,19 @@
 namespace App\Models;
 
 use App\Casts\GeoPolygonCast;
+use App\Traits\BaseModel;
 use App\Traits\HasBoundary;
+use App\Traits\HasRoutes;
 use Database\Factories\PlotFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
  * @property int $farm_id
+ * @property-read Farm|null $farm
  * @property string $title
  * @property ?array $boundary
  * @property-read ?float $area Area in hectares.
@@ -22,19 +24,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Plot extends Model
 {
+    use BaseModel;
     use HasBoundary;
 
     /** @use HasFactory<PlotFactory> */
     use HasFactory;
 
-    use SoftDeletes;
+    use HasRoutes;
 
-    protected $fillable = [
-        "farm_id",
-        "title",
-        "boundary",
-        "soil",
-        "metadata",
+    protected $guarded = [
+        "id",
+        "updated_at",
+        "created_at",
+        "deleted_at",
     ];
 
     protected function casts(): array

@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use App\Traits\BaseModel;
 use Database\Factories\SeasonFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 
@@ -22,19 +22,16 @@ use Illuminate\Validation\ValidationException;
  */
 class Season extends Model
 {
+    use BaseModel;
+
     /** @use HasFactory<SeasonFactory> */
     use HasFactory;
 
-    use SoftDeletes;
-
-    protected $fillable = [
-        "name",
-        "year",
-        "type",
-        "starts_at",
-        "ends_at",
-        "description",
-        "metadata",
+    protected $guarded = [
+        "id",
+        "updated_at",
+        "created_at",
+        "deleted_at",
     ];
 
     protected function casts(): array

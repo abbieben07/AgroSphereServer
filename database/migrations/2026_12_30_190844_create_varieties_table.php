@@ -15,9 +15,8 @@ return new class extends Migration
         Schema::create("varieties", function (Blueprint $table) {
             $table->id();
 
-            $table->foreignIdFor(Crop::class)->constrained()->restrictOnDelete();
-
-            $table->string("name");
+            $table->string("slug");
+            $table->string("title");
             $table->string("code");
             $table->integer("maturity_days")->nullable();
             $table->decimal("yield_potential", 20, 8)->nullable();
@@ -26,6 +25,7 @@ return new class extends Migration
             $table->json("pest_resistance")->nullable();
             $table->text("description")->nullable();
             $table->json("metadata")->nullable();
+            $table->foreignIdFor(Crop::class)->constrained()->restrictOnDelete();
 
             $table->unique(["crop_id", "code"]);
             $table->unique(["crop_id", "id"]);

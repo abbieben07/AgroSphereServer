@@ -22,15 +22,11 @@
                     </Row>
                 </div>
             </div>
-            <Alert class="alert-danger">
-                {{ flash.message }}
-            </Alert>
             <slot name="banner" />
             <slot name="top" />
             <Alert ref="alert" class="alert-dismissible fade" :class="`alert-${flash.type}`" :action="flash.action" :label="flash.label">
                 {{ flash.message }}
             </Alert>
-            <Security />
             <div class="content">
                 <slot />
             </div>
@@ -40,7 +36,7 @@
 </template>
 
 <script lang="ts">
-import Theme from '@/theme/js/main/app'
+import type Theme from '@/theme/js/main/app'
 import Alert from '@/vue/components/Alert.vue'
 import Breadcrumbs from '@/vue/components/Breadcrumbs.vue'
 import Col from '@/vue/components/Col.vue'
@@ -48,7 +44,6 @@ import Row from '@/vue/components/Row.vue'
 import Footer from '@/vue/layouts/App/Footer.vue'
 import Header from '@/vue/layouts/App/Header.vue'
 import SidebarLeft from '@/vue/layouts/App/SidebarLeft.vue'
-import Security from '@/widgets/profile/Security.vue'
 import { Head, usePage } from '@inertiajs/vue3'
 import $ from 'jquery'
 import { Component, Prop, Ref, Setup, Vue, toNative } from 'vue-facing-decorator'
@@ -61,7 +56,6 @@ import { Component, Prop, Ref, Setup, Vue, toNative } from 'vue-facing-decorator
         Head,
         Breadcrumbs,
         Alert,
-        Security,
         Row,
         Col
     },
@@ -134,10 +128,7 @@ class App extends Vue {
         document.removeEventListener('visibilitychange', this.handleVisibilityChange)
     }
 
-    mounted() {
-        this.oneui = new Theme({ darkMode: 'off' })
-        this.loading = false
-
+    async mounted() {
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
@@ -150,6 +141,12 @@ class App extends Vue {
         if (this.flash?.message) {
             this.alert.show()
         }
+
+        const { default: Theme } = await import('@/theme/js/main/app')
+        if (!this.$el.isConnected) return
+
+        this.oneui = new Theme({ darkMode: 'off' })
+        this.loading = false
     }
 
     beforeUnmount() {

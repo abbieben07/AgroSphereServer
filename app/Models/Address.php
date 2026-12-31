@@ -28,7 +28,12 @@ class Address extends Model
 
     use SoftDeletes;
 
-    protected $fillable = ["street", "city", "area_id"];
+    protected $guarded = [
+        "id",
+        "updated_at",
+        "created_at",
+        "deleted_at",
+    ];
 
     public function area(): BelongsTo
     {

@@ -7,13 +7,15 @@ use App\Enums\Crop\Lifecycle;
 use App\Enums\Crop\Pathway;
 use App\Enums\Crop\Stage;
 use App\Enums\Plot\Soil;
+use App\Traits\BaseModel;
+use App\Traits\HasRoutes;
+use App\Traits\HasSlugs;
 use Database\Factories\CropFactory;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 
 /**
@@ -40,32 +42,19 @@ use Illuminate\Support\Collection;
  */
 class Crop extends Model
 {
+    use BaseModel;
+
     /** @use HasFactory<CropFactory> */
     use HasFactory;
 
-    use SoftDeletes;
+    use HasRoutes;
+    use HasSlugs;
 
-    protected $appends = ["scientific_name"];
-
-    protected $fillable = [
-        "name",
-        "code",
-        "family",
-        "genus",
-        "species",
-        "category",
-        "lifecycle",
-        "photosynthetic_pathway",
-        "germination_days",
-        "maturity_days",
-        "temperature",
-        "rainfall",
-        "soil_ph",
-        "soil_types",
-        "root_depth",
-        "growth_stages",
-        "description",
-        "metadata",
+    protected $guarded = [
+        "id",
+        "updated_at",
+        "created_at",
+        "deleted_at",
     ];
 
     protected function casts(): array

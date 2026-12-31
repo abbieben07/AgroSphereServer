@@ -37,7 +37,7 @@ import * as Buttons from 'datatables.net-buttons-bs5'
 //import DateTime from 'datatables.net-datetime'
 
 import jszip from 'jszip'
-import pdfmake from 'pdfmake'
+import pdfmake from 'pdfmake/build/pdfmake'
 
 //import $ from 'jquery'
 //import 'jquery-migrate'
@@ -239,8 +239,19 @@ class Datatable extends Vue {
 		//.finally(() => this.datatable.processing(false))
 	}
 
-	unmounted() {
-		this.datatable.destroy(true)
+	beforeUnmount() {
+		window.removeEventListener('resize', this.resize)
+		document.removeEventListener('keyup', this.deleteSelected)
+		this.datatable?.destroy(false)
+	}
+
+	resize = () => this.datatable.responsive.recalc()
+
+	deleteSelected = (event: KeyboardEvent) => {
+		if (event.code !== 'Delete') return
+		for (const row of this.datatable.rows({ selected: true }).data().toArray()) {
+			this.deleteRow(row)
+		}
 	}
 
 	created() {
@@ -268,40 +279,14 @@ class Datatable extends Vue {
 				element.classList.add('table', 'table-responsive', 'table-bordered')
 			})
 
-			this.datatable.on('click', '.dt-search button', (e) => {
-				e.preventDefault()
-
-				const input = e.currentTarget as HTMLInputElement
-				const search = input.value
-
-				if (search.length > 0) {
-					this.datatable.search(search).draw()
-				}
-			})
-
-			this.datatable.on('keydown', '.dt-search input', (e) => {
-				if (e.key === 'Enter') {
-					const input = e.currentTarget as HTMLInputElement
-					const search = input.value
-
-					if (search.length > 0) {
-						this.datatable.search(search).data()
-						//input.value = ''
-					}
-				}
+			const search = this.datatable.table().container().querySelector('.dt-search')
+			search?.querySelector('button')?.addEventListener('click', () => {
+				this.datatable.search(search.querySelector('input').value).draw()
 			})
 		})
 
-		document.onkeyup = (e) => {
-			if (e.code === 'Delete') {
-				const rows = this.datatable.rows({ selected: true })
-				for (let i = 0; i < rows.count(); i++) {
-					this.deleteRow(rows.data()[i])
-				}
-			}
-		}
-
-		window.onresize = () => this.datatable.responsive.recalc()
+		if (this.options.select !== false) document.addEventListener('keyup', this.deleteSelected)
+		window.addEventListener('resize', this.resize)
 
 		this.datatable.on('preXhr.dt', (e, settings, data) => (data.scope = this.scope))
 
@@ -494,6 +479,32 @@ function setupDataTable(table) {
 	})
 
 	//})
+}
+
+export const Column = {
+	text(data: string, title: string, name = data) {
+		return { data, title, name, orderable: !!name, render: DataTable.render.text() }
+	},
+	actions() {
+		return {
+			title: 'Actions',
+			data: null,
+			orderable: false,
+			render(row: { single: string; update: string }, type: string) {
+				if (type !== 'display') return ''
+				const actions = document.createElement('div')
+				actions.className = 'd-flex gap-2'
+				for (const [label, href] of [['View', row.single], ['Update', row.update]]) {
+					const link = document.createElement('a')
+					link.href = href
+					link.className = 'btn btn-sm btn-alt-primary'
+					link.textContent = label
+					actions.append(link)
+				}
+				return actions
+			},
+		}
+	},
 }
 
 export default toNative(Datatable)

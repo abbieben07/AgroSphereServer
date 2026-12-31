@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Casts\GeoPolygonCast;
 use App\Traits\BaseModel;
 use App\Traits\HasAddress;
+use App\Traits\HasRoutes;
 use App\Traits\HasSlugs;
 use Database\Factories\FarmFactory;
 use Illuminate\Database\Eloquent\Collection;
@@ -17,7 +18,8 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property string $title
- * @property-read array $location
+ * @property array $location
+ * @property-read User|Organization|null $farmable
  * @property-read Area $area
  * @property-read Collection<int, Plot> $plots
  * @property-read Collection<int, Crop> $crops
@@ -31,11 +33,13 @@ class Farm extends Model
     /** @use HasFactory<FarmFactory> */
     use HasFactory;
 
+    use HasRoutes;
     use HasSlugs;
 
     protected $guarded = [
-        "created_at",
+        "id",
         "updated_at",
+        "created_at",
         "deleted_at",
     ];
 

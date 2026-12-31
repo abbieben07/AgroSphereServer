@@ -14,7 +14,7 @@ return new class extends Migration
             $table->morphs("addressable");
             $table->text("street");
             $table->string("city");
-            $table->foreignIdFor(Area::class)->constrained();
+            $table->foreignIdFor(Area::class);
             $table->timestamps();
             $table->softDeletes();
         });

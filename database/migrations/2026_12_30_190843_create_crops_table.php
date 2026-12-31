@@ -16,8 +16,8 @@ return new class extends Migration
     {
         Schema::create("crops", function (Blueprint $table) {
             $table->id();
-
-            $table->string("name");
+            $table->string("slug");
+            $table->string("title");
             $table->string("code")->unique();
 
             $table->string("family")->nullable();

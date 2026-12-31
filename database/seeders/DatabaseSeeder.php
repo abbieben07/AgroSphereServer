@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
         if (app()->environment("local", "testing")) {
             $this->call([
                 StateSeeder::class,
-                AreaSeeder::class,
+                // AreaSeeder::class,
 
                 AdminSeeder::class,
                 UserSeeder::class,

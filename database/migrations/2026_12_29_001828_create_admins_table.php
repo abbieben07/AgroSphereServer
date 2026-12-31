@@ -14,14 +14,17 @@ return new class extends Migration
     {
         Schema::create("admins", function (Blueprint $table): void {
             $table->id();
+            $table->string("slug");
             $table->string("firstname");
             $table->string("lastname");
-            $table->string("email")->unique();
+            $table->string("email");
+            $table->string("phone");
             $table->string("password");
             $table->enum("role", Role::values())->default(Role::MANAGER->value);
             $table->timestamp("suspended_at")->nullable();
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create("admin_password_reset_tokens", function (Blueprint $table): void {

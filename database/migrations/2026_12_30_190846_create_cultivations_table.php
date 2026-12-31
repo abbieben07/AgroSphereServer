@@ -19,12 +19,6 @@ return new class extends Migration
         Schema::create("cultivations", function (Blueprint $table) {
             $table->id();
 
-            $table->foreignIdFor(Farm::class)->constrained()->restrictOnDelete();
-            $table->foreignIdFor(Plot::class)->nullable();
-            $table->foreignIdFor(Crop::class)->constrained()->restrictOnDelete();
-            $table->foreignIdFor(Variety::class)->nullable();
-            $table->foreignIdFor(Season::class)->constrained()->restrictOnDelete();
-
             $table->geometry("boundary", "polygon", 4326)->nullable();
             $table->string("planting_method")->nullable();
             $table->string("irrigation_method")->nullable();
@@ -37,6 +31,12 @@ return new class extends Migration
             $table->decimal("actual_yield", 20, 8)->nullable();
             $table->string("status")->default("planned");
             $table->json("metadata")->nullable();
+
+            $table->foreignIdFor(Farm::class)->constrained()->restrictOnDelete();
+            $table->foreignIdFor(Plot::class)->nullable();
+            $table->foreignIdFor(Crop::class)->constrained()->restrictOnDelete();
+            $table->foreignIdFor(Variety::class)->nullable();
+            $table->foreignIdFor(Season::class)->constrained()->restrictOnDelete();
 
             $table->foreign(["farm_id", "plot_id"])->references(["farm_id", "id"])->on("plots")->restrictOnDelete();
             $table->foreign(["crop_id", "variety_id"])->references(["crop_id", "id"])->on("varieties")->restrictOnDelete();

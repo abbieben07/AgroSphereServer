@@ -12,6 +12,43 @@ use Illuminate\Support\Str;
 
 class Datatable
 {
+    public static function records(Request $request, Builder $query, array $columns, string $resource): JsonResponse
+    {
+        $total  = $query->count();
+        $search = $request->string("search.value")->trim();
+
+        if ($search->isNotEmpty()) {
+            foreach ($search->explode(" ")->filter(fn (string $term): bool => $term !== "") as $term) {
+                $query->where(function (Builder $query) use ($columns, $term): void {
+                    foreach ($columns as $column) {
+                        $query->orWhereLike($column, "%{$term}%");
+                    }
+                });
+            }
+        }
+
+        $filtered  = $search->isEmpty() ? $total : $query->count();
+        $index     = $request->integer("order.0.column");
+        $column    = $request->input("columns.{$index}.name");
+        $direction = $request->input("order.0.dir") === "desc" ? "desc" : "asc";
+
+        if (in_array($column, $columns, true)) {
+            $query->orderBy($column, $direction);
+        }
+
+        $records = $query->orderBy("id", $direction)
+            ->skip(max(0, $request->integer("start")))
+            ->take(min(100, max(1, $request->integer("length", 10))))
+            ->get();
+
+        return response()->json([
+            "draw"            => $request->integer("draw"),
+            "recordsTotal"    => $total,
+            "recordsFiltered" => $filtered,
+            "data"            => $resource::collection($records),
+        ]);
+    }
+
     public static function toDatatable(Request $request, Builder $model, array $with): mixed
     {
         // $search    = data_get($request, "search.value");

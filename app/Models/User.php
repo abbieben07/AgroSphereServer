@@ -55,6 +55,7 @@ class User extends Authenticatable
         "id",
         "updated_at",
         "created_at",
+        "deleted_at",
         "remember_token",
         "status",
     ];

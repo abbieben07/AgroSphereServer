@@ -16,6 +16,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
+        Gate::define("manageAdmins", fn (Admin $admin): bool => $admin->hasRole(Role::ADMIN));
         Gate::define("viewPulse", fn (Admin|User|null $user): bool => ($user instanceof Admin && $user->hasRole(Role::ADMIN)) || $this->app->environment("local"));
         Gate::define("viewWebTinker", fn (Admin|User|null $user): bool => ($user instanceof Admin && $user->hasRole(Role::ADMIN)) || $this->app->environment("local"));
 
